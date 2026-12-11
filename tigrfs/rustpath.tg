@@ -1,0 +1,363 @@
+"""Rust `std::path::Path` semantics (components, parent, file_name, file_stem, extension,
+with_extension, with_file_name, push, strip_prefix, starts_with, ends_with, is_absolute).
+
+Ported from the Rust standard library (library/std/src/path.rs and sys/path/windows.rs,
+MIT OR Apache-2.0). Every function takes `w: bool`: True for Windows rules, False for Unix.
+Optional results of Rust are split in two: a value function ("" for None) and a `has_*`
+predicate where "" is a legal Some.
+"""
+
+from tigrfs.path import is_sep, sep, same_word
+
+COMP_PREFIX: int = 1
+COMP_ROOT: int = 2
+COMP_CUR: int = 3
+COMP_PARENT: int = 4
+COMP_NORMAL: int = 5
+
+PREFIX_NONE: int = 0
+PREFIX_DISK: int = 1
+PREFIX_OTHER: int = 2  # verbatim, UNC and device prefixes (they carry an implicit root)
+
+
+def _is_letter(c: str) -> bool:
+    n: int = ord(c)
+    return (n >= 65 and n <= 90) or (n >= 97 and n <= 122)
+
+
+def _next_comp_end(path: str, start: int, verbatim: bool) -> int:
+    """End of the component that starts at `start` (stops at `\\`, and at `/` unless verbatim)."""
+    i: int = start
+    while i < len(path):
+        c: str = path[i]
+        if c == "\\" or (c == "/" and not verbatim):
+            return i
+        i += 1
+    return len(path)
+
+
+def prefix_len(path: str, w: bool) -> int:
+    """Length of the Windows prefix (`C:`, `\\\\server\\share`, `\\\\?\\C:`, `\\\\.\\COM1` ...); 0 if none."""
+    if not w:
+        return 0
+    n: int = len(path)
+    if n >= 4 and path[0] == "\\" and path[1] == "\\" and path[2] == "?" and path[3] == "\\":
+        if n >= 8 and path[4:7] == "UNC" and path[7] == "\\":
+            e1: int = _next_comp_end(path, 8, True)
+            e2: int = e1
+            if e1 < n:
+                e2 = _next_comp_end(path, e1 + 1, True)
+            return e2
+        e: int = _next_comp_end(path, 4, True)
+        return e
+    if n >= 4 and path[0] == "\\" and path[1] == "\\" and path[2] == "." and path[3] == "\\":
+        return _next_comp_end(path, 4, False)
+    if n >= 2 and is_sep(path[0], True) and is_sep(path[1], True):
+        s1: int = _next_comp_end(path, 2, False)
+        if s1 == 2:
+            return 0
+        if s1 >= n:
+            return 0
+        s2: int = _next_comp_end(path, s1 + 1, False)
+        if s2 == s1 + 1:
+            return 0
+        return s2
+    if n >= 2 and path[1] == ":" and _is_letter(path[0]):
+        return 2
+    return 0
+
+
+def prefix_kind(path: str, w: bool) -> int:
+    """PREFIX_NONE, PREFIX_DISK (`C:`) or PREFIX_OTHER (verbatim, UNC, device)."""
+    pl: int = prefix_len(path, w)
+    if pl == 0:
+        return PREFIX_NONE
+    if pl == 2 and path[1] == ":":
+        return PREFIX_DISK
+    return PREFIX_OTHER
+
+
+class Components:
+    """Rust `Path::components`: parallel lists of kind, text, start and end offsets."""
+    kinds: list[int]
+    texts: list[str]
+    starts: list[int]
+    ends: list[int]
+    protected: int
+
+    def __init__(self) -> None:
+        self.kinds = []
+        self.texts = []
+        self.starts = []
+        self.ends = []
+        self.protected = 0
+
+    def count(self) -> int:
+        return len(self.kinds)
+
+    def add(self, kind: int, text: str, start: int, end: int) -> None:
+        self.kinds.append(kind)
+        self.texts.append(text)
+        self.starts.append(start)
+        self.ends.append(end)
+
+
+def components(path: str, w: bool) -> Components:
+    """Rust `Path::components`: prefix, root, `.` only at the start, `..` and names.
+    Empty elements and inner `.` are dropped; every prefix except a drive has an implicit root."""
+    out: Components = Components()
+    n: int = len(path)
+    pl: int = prefix_len(path, w)
+    kind: int = prefix_kind(path, w)
+    pos: int = pl
+    if pl > 0:
+        out.add(COMP_PREFIX, path[0:pl], 0, pl)
+    physical_root: bool = pos < n and is_sep(path[pos], w)
+    has_root: bool = physical_root or kind == PREFIX_OTHER
+    if has_root:
+        if physical_root:
+            out.add(COMP_ROOT, sep(w), pos, pos + 1)
+            pos += 1
+        else:
+            out.add(COMP_ROOT, sep(w), pos, pos)
+    out.protected = 0
+    if pl > 0 and not has_root:
+        # Rust looks for the cur-dir quirk after a drive prefix (`C:.\a`): the dot is protected
+        if pos < n and path[pos] == "." and (pos + 1 == n or is_sep(path[pos + 1], w)):
+            out.protected = pos + 1
+    first: bool = True
+    while pos < n:
+        e: int = pos
+        while e < n and not is_sep(path[e], w):
+            e += 1
+        part: str = path[pos:e]
+        if part == "":
+            pass
+        elif part == ".":
+            if first and pl == 0 and not has_root:
+                out.add(COMP_CUR, ".", pos, e)
+        elif part == "..":
+            out.add(COMP_PARENT, "..", pos, e)
+        else:
+            out.add(COMP_NORMAL, part, pos, e)
+        first = False
+        pos = e + 1
+    return out
+
+
+def file_name(path: str, w: bool) -> str:
+    """Rust `Path::file_name` ("" when there is none: root, prefix, or a path ending in `..`)."""
+    c: Components = components(path, w)
+    k: int = c.count()
+    if k > 0 and c.kinds[k - 1] == COMP_NORMAL:
+        return c.texts[k - 1]
+    return ""
+
+
+def has_file_name(path: str, w: bool) -> bool:
+    """True when `file_name` is Some."""
+    return file_name(path, w) != ""
+
+
+def has_parent(path: str, w: bool) -> bool:
+    """True when `parent` is Some (a path of one name has the parent "")."""
+    c: Components = components(path, w)
+    k: int = c.count()
+    if k == 0:
+        return False
+    last: int = c.kinds[k - 1]
+    return last == COMP_NORMAL or last == COMP_CUR or last == COMP_PARENT
+
+
+def parent(path: str, w: bool) -> str:
+    """Rust `Path::parent` text; `has_parent` tells "" (no directory part) from None."""
+    c: Components = components(path, w)
+    k: int = c.count()
+    if not has_parent(path, w):
+        return ""
+    end: int = 0
+    if k >= 2:
+        end = c.ends[k - 2]
+    if c.protected > end and c.protected <= c.starts[k - 1]:
+        end = c.protected
+    return path[0:end]
+
+
+def _stem_split(name: str) -> int:
+    """Index of the dot that starts the extension of a file name, or -1 (Rust rsplit_file_at_dot)."""
+    if name == "..":
+        return -1
+    i: int = len(name) - 1
+    while i >= 0:
+        if name[i] == ".":
+            if i == 0:
+                return -1
+            return i
+        i -= 1
+    return -1
+
+
+def file_stem(path: str, w: bool) -> str:
+    """Rust `Path::file_stem` ("" when there is no file name)."""
+    name: str = file_name(path, w)
+    d: int = _stem_split(name)
+    if d < 0:
+        return name
+    return name[0:d]
+
+
+def extension(path: str, w: bool) -> str:
+    """Rust `Path::extension` without the dot ("" for none; see `has_extension`)."""
+    name: str = file_name(path, w)
+    d: int = _stem_split(name)
+    if d < 0:
+        return ""
+    return name[d + 1:]
+
+
+def has_extension(path: str, w: bool) -> bool:
+    """True when `extension` is Some (`foo.` has the empty extension)."""
+    return _stem_split(file_name(path, w)) >= 0
+
+
+def with_extension(path: str, ext_text: str, w: bool) -> str:
+    """Rust `Path::with_extension`: replace the extension, add one, or drop it with ""."""
+    c: Components = components(path, w)
+    k: int = c.count()
+    if k == 0 or c.kinds[k - 1] != COMP_NORMAL:
+        return path
+    name: str = c.texts[k - 1]
+    d: int = _stem_split(name)
+    end: int = c.ends[k - 1]
+    if d >= 0:
+        end = c.starts[k - 1] + d
+    out: str = path[0:end]
+    if ext_text != "":
+        out += "." + ext_text
+    return out
+
+
+def is_absolute(path: str, w: bool) -> bool:
+    """Rust `Path::is_absolute`: Unix needs a root; Windows needs a prefix and a root."""
+    if not w:
+        return len(path) > 0 and path[0] == "/"
+    c: Components = components(path, True)
+    if c.count() < 2:
+        return False
+    return c.kinds[0] == COMP_PREFIX and c.kinds[1] == COMP_ROOT
+
+
+def has_root(path: str, w: bool) -> bool:
+    """Rust `Path::has_root`."""
+    c: Components = components(path, w)
+    for k in c.kinds:
+        if k == COMP_ROOT:
+            return True
+    return False
+
+
+def push(base_path: str, name: str, w: bool) -> str:
+    """Rust `PathBuf::push`: an absolute name or one with a prefix replaces the base; a rooted
+    name keeps the base prefix; a verbatim base is rebuilt component by component; otherwise
+    the name is appended with one separator (none after a bare drive `C:`)."""
+    if is_absolute(name, w) or prefix_len(name, w) > 0:
+        return name
+    bl: int = prefix_len(base_path, w)
+    if w and bl >= 4 and base_path[0:4] == "\\\\?\\" and name != "":
+        bc: Components = components(base_path, True)
+        buf: list[str] = []
+        kinds: list[int] = []
+        for i in range(bc.count()):
+            buf.append(bc.texts[i])
+            kinds.append(bc.kinds[i])
+        nc: Components = components(name, True)
+        for j in range(nc.count()):
+            k: int = nc.kinds[j]
+            if k == COMP_ROOT:
+                while len(buf) > 1:
+                    buf.pop()
+                    kinds.pop()
+                buf.append(nc.texts[j])
+                kinds.append(k)
+            elif k == COMP_CUR:
+                pass
+            elif k == COMP_PARENT:
+                if len(kinds) > 0 and kinds[len(kinds) - 1] == COMP_NORMAL:
+                    buf.pop()
+                    kinds.pop()
+            else:
+                buf.append(nc.texts[j])
+                kinds.append(k)
+        res: str = ""
+        need_sep: bool = False
+        for m in range(len(buf)):
+            if need_sep and kinds[m] != COMP_ROOT:
+                res += "\\"
+            res += buf[m]
+            if kinds[m] == COMP_PREFIX:
+                need_sep = bl > 0 and not (bl == 6 and base_path[5] == ":")
+            elif kinds[m] == COMP_ROOT:
+                need_sep = False
+            else:
+                need_sep = True
+        return res
+    if w and name != "" and is_sep(name[0], True):
+        return base_path[0:bl] + name
+    need: bool = len(base_path) > 0 and not is_sep(base_path[len(base_path) - 1], w)
+    if w and bl == 2 and len(base_path) == 2:
+        need = False
+    if need:
+        return base_path + sep(w) + name
+    return base_path + name
+
+
+def with_file_name(path: str, name: str, w: bool) -> str:
+    """Rust `Path::with_file_name`: replace the last name, or append when there is none."""
+    if has_file_name(path, w):
+        return push(parent(path, w), name, w)
+    return push(path, name, w)
+
+
+def _comp_eq(a: str, b: str, ka: int, kb: int) -> bool:
+    if ka != kb:
+        return False
+    if ka == COMP_PREFIX:
+        return same_word(a, b, True)
+    return a == b
+
+
+def starts_with(path: str, prefix: str, w: bool) -> bool:
+    """Rust `Path::starts_with`: whole components, not text."""
+    pc: Components = components(path, w)
+    bc: Components = components(prefix, w)
+    if bc.count() > pc.count():
+        return False
+    for i in range(bc.count()):
+        if not _comp_eq(pc.texts[i], bc.texts[i], pc.kinds[i], bc.kinds[i]):
+            return False
+    return True
+
+
+def strip_prefix(path: str, prefix: str, w: bool) -> str:
+    """Rust `Path::strip_prefix`: the rest after the prefix components ("" is also a legal rest;
+    test with `starts_with` first)."""
+    if not starts_with(path, prefix, w):
+        return ""
+    pc: Components = components(path, w)
+    n: int = components(prefix, w).count()
+    if n >= pc.count():
+        return ""
+    return path[pc.starts[n]:pc.ends[pc.count() - 1]]
+
+
+def ends_with(path: str, suffix: str, w: bool) -> bool:
+    """Rust `Path::ends_with`: whole trailing components."""
+    pc: Components = components(path, w)
+    sc: Components = components(suffix, w)
+    if sc.count() > pc.count():
+        return False
+    off: int = pc.count() - sc.count()
+    for i in range(sc.count()):
+        if not _comp_eq(pc.texts[off + i], sc.texts[i], pc.kinds[off + i], sc.kinds[i]):
+            return False
+    return True

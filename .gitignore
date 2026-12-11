@@ -3,3 +3,8 @@ planning/
 __tgcache__/
 *.exe
 *.zip
+out/
+modules/
+*.elf
+tigr.modules.lock
+target/

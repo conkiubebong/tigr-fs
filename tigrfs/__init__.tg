@@ -1,0 +1,14 @@
+﻿"""tigrfs: portable file system for Tigr.
+
+Pure parts (same on every target): `tigrfs.path` (Go filepath rules), `tigrfs.rustpath`
+(Rust std::path rules), `tigrfs.types` (FsError, FileInfo, DirEntry, WalkEntry, temp names)
+and `tigrfs.walk` (sans-IO walker). The operating system parts are two files with the same
+functions; import the one that matches the build target:
+
+    import tigrfs_windows as fs      # daomai build (Windows)
+    import tigrfs_linux as fs        # daomai build --target linux-x64
+
+See README.md. This package re-exports the shared types.
+"""
+
+from tigrfs.types import *

@@ -1,0 +1,1164 @@
+components		
+file_name		N
+file_stem		N
+extension		N
+parent		N
+is_absolute		false
+with_extension			
+with_extension		rs	
+with_extension		tar.gz	
+with_extension		x	
+with_file_name		new	new
+with_file_name		new.txt	new.txt
+with_file_name			
+with_file_name		a/b	a/b
+with_file_name		/abs	/abs
+with_file_name		C:\\abs	C:\\abs
+with_file_name		\\rooted	\\rooted
+components	.	C:.
+file_name	.	N
+file_stem	.	N
+extension	.	N
+parent	.	S
+is_absolute	.	false
+with_extension	.		.
+with_extension	.	rs	.
+with_extension	.	tar.gz	.
+with_extension	.	x	.
+with_file_name	.	new	.\\new
+with_file_name	.	new.txt	.\\new.txt
+with_file_name	.		.\\
+with_file_name	.	a/b	.\\a/b
+with_file_name	.	/abs	/abs
+with_file_name	.	C:\\abs	C:\\abs
+with_file_name	.	\\rooted	\\rooted
+components	..	D:..
+file_name	..	N
+file_stem	..	N
+extension	..	N
+parent	..	S
+is_absolute	..	false
+with_extension	..		..
+with_extension	..	rs	..
+with_extension	..	tar.gz	..
+with_extension	..	x	..
+with_file_name	..	new	..\\new
+with_file_name	..	new.txt	..\\new.txt
+with_file_name	..		..\\
+with_file_name	..	a/b	..\\a/b
+with_file_name	..	/abs	/abs
+with_file_name	..	C:\\abs	C:\\abs
+with_file_name	..	\\rooted	\\rooted
+components	/	R:
+file_name	/	N
+file_stem	/	N
+extension	/	N
+parent	/	N
+is_absolute	/	false
+with_extension	/		/
+with_extension	/	rs	/
+with_extension	/	tar.gz	/
+with_extension	/	x	/
+with_file_name	/	new	/new
+with_file_name	/	new.txt	/new.txt
+with_file_name	/		/
+with_file_name	/	a/b	/a/b
+with_file_name	/	/abs	/abs
+with_file_name	/	C:\\abs	C:\\abs
+with_file_name	/	\\rooted	\\rooted
+components	//	R:
+file_name	//	N
+file_stem	//	N
+extension	//	N
+parent	//	N
+is_absolute	//	false
+with_extension	//		//
+with_extension	//	rs	//
+with_extension	//	tar.gz	//
+with_extension	//	x	//
+with_file_name	//	new	//new
+with_file_name	//	new.txt	//new.txt
+with_file_name	//		//
+with_file_name	//	a/b	//a/b
+with_file_name	//	/abs	/abs
+with_file_name	//	C:\\abs	C:\\abs
+with_file_name	//	\\rooted	\\rooted
+components	a	N:a
+file_name	a	Sa
+file_stem	a	Sa
+extension	a	N
+parent	a	S
+is_absolute	a	false
+with_extension	a		a
+with_extension	a	rs	a.rs
+with_extension	a	tar.gz	a.tar.gz
+with_extension	a	x	a.x
+with_file_name	a	new	new
+with_file_name	a	new.txt	new.txt
+with_file_name	a		
+with_file_name	a	a/b	a/b
+with_file_name	a	/abs	/abs
+with_file_name	a	C:\\abs	C:\\abs
+with_file_name	a	\\rooted	\\rooted
+components	a/	N:a
+file_name	a/	Sa
+file_stem	a/	Sa
+extension	a/	N
+parent	a/	S
+is_absolute	a/	false
+with_extension	a/		a
+with_extension	a/	rs	a.rs
+with_extension	a/	tar.gz	a.tar.gz
+with_extension	a/	x	a.x
+with_file_name	a/	new	new
+with_file_name	a/	new.txt	new.txt
+with_file_name	a/		
+with_file_name	a/	a/b	a/b
+with_file_name	a/	/abs	/abs
+with_file_name	a/	C:\\abs	C:\\abs
+with_file_name	a/	\\rooted	\\rooted
+components	a//	N:a
+file_name	a//	Sa
+file_stem	a//	Sa
+extension	a//	N
+parent	a//	S
+is_absolute	a//	false
+with_extension	a//		a
+with_extension	a//	rs	a.rs
+with_extension	a//	tar.gz	a.tar.gz
+with_extension	a//	x	a.x
+with_file_name	a//	new	new
+with_file_name	a//	new.txt	new.txt
+with_file_name	a//		
+with_file_name	a//	a/b	a/b
+with_file_name	a//	/abs	/abs
+with_file_name	a//	C:\\abs	C:\\abs
+with_file_name	a//	\\rooted	\\rooted
+components	/a	R:|N:a
+file_name	/a	Sa
+file_stem	/a	Sa
+extension	/a	N
+parent	/a	S/
+is_absolute	/a	false
+with_extension	/a		/a
+with_extension	/a	rs	/a.rs
+with_extension	/a	tar.gz	/a.tar.gz
+with_extension	/a	x	/a.x
+with_file_name	/a	new	/new
+with_file_name	/a	new.txt	/new.txt
+with_file_name	/a		/
+with_file_name	/a	a/b	/a/b
+with_file_name	/a	/abs	/abs
+with_file_name	/a	C:\\abs	C:\\abs
+with_file_name	/a	\\rooted	\\rooted
+components	/a/	R:|N:a
+file_name	/a/	Sa
+file_stem	/a/	Sa
+extension	/a/	N
+parent	/a/	S/
+is_absolute	/a/	false
+with_extension	/a/		/a
+with_extension	/a/	rs	/a.rs
+with_extension	/a/	tar.gz	/a.tar.gz
+with_extension	/a/	x	/a.x
+with_file_name	/a/	new	/new
+with_file_name	/a/	new.txt	/new.txt
+with_file_name	/a/		/
+with_file_name	/a/	a/b	/a/b
+with_file_name	/a/	/abs	/abs
+with_file_name	/a/	C:\\abs	C:\\abs
+with_file_name	/a/	\\rooted	\\rooted
+components	//a	R:|N:a
+file_name	//a	Sa
+file_stem	//a	Sa
+extension	//a	N
+parent	//a	S/
+is_absolute	//a	false
+with_extension	//a		//a
+with_extension	//a	rs	//a.rs
+with_extension	//a	tar.gz	//a.tar.gz
+with_extension	//a	x	//a.x
+with_file_name	//a	new	/new
+with_file_name	//a	new.txt	/new.txt
+with_file_name	//a		/
+with_file_name	//a	a/b	/a/b
+with_file_name	//a	/abs	/abs
+with_file_name	//a	C:\\abs	C:\\abs
+with_file_name	//a	\\rooted	\\rooted
+components	a/b	N:a|N:b
+file_name	a/b	Sb
+file_stem	a/b	Sb
+extension	a/b	N
+parent	a/b	Sa
+is_absolute	a/b	false
+with_extension	a/b		a/b
+with_extension	a/b	rs	a/b.rs
+with_extension	a/b	tar.gz	a/b.tar.gz
+with_extension	a/b	x	a/b.x
+with_file_name	a/b	new	a\\new
+with_file_name	a/b	new.txt	a\\new.txt
+with_file_name	a/b		a\\
+with_file_name	a/b	a/b	a\\a/b
+with_file_name	a/b	/abs	/abs
+with_file_name	a/b	C:\\abs	C:\\abs
+with_file_name	a/b	\\rooted	\\rooted
+components	a/b/	N:a|N:b
+file_name	a/b/	Sb
+file_stem	a/b/	Sb
+extension	a/b/	N
+parent	a/b/	Sa
+is_absolute	a/b/	false
+with_extension	a/b/		a/b
+with_extension	a/b/	rs	a/b.rs
+with_extension	a/b/	tar.gz	a/b.tar.gz
+with_extension	a/b/	x	a/b.x
+with_file_name	a/b/	new	a\\new
+with_file_name	a/b/	new.txt	a\\new.txt
+with_file_name	a/b/		a\\
+with_file_name	a/b/	a/b	a\\a/b
+with_file_name	a/b/	/abs	/abs
+with_file_name	a/b/	C:\\abs	C:\\abs
+with_file_name	a/b/	\\rooted	\\rooted
+components	a//b	N:a|N:b
+file_name	a//b	Sb
+file_stem	a//b	Sb
+extension	a//b	N
+parent	a//b	Sa
+is_absolute	a//b	false
+with_extension	a//b		a//b
+with_extension	a//b	rs	a//b.rs
+with_extension	a//b	tar.gz	a//b.tar.gz
+with_extension	a//b	x	a//b.x
+with_file_name	a//b	new	a\\new
+with_file_name	a//b	new.txt	a\\new.txt
+with_file_name	a//b		a\\
+with_file_name	a//b	a/b	a\\a/b
+with_file_name	a//b	/abs	/abs
+with_file_name	a//b	C:\\abs	C:\\abs
+with_file_name	a//b	\\rooted	\\rooted
+components	a/./b	N:a|N:b
+file_name	a/./b	Sb
+file_stem	a/./b	Sb
+extension	a/./b	N
+parent	a/./b	Sa
+is_absolute	a/./b	false
+with_extension	a/./b		a/./b
+with_extension	a/./b	rs	a/./b.rs
+with_extension	a/./b	tar.gz	a/./b.tar.gz
+with_extension	a/./b	x	a/./b.x
+with_file_name	a/./b	new	a\\new
+with_file_name	a/./b	new.txt	a\\new.txt
+with_file_name	a/./b		a\\
+with_file_name	a/./b	a/b	a\\a/b
+with_file_name	a/./b	/abs	/abs
+with_file_name	a/./b	C:\\abs	C:\\abs
+with_file_name	a/./b	\\rooted	\\rooted
+components	a/../b	N:a|D:..|N:b
+file_name	a/../b	Sb
+file_stem	a/../b	Sb
+extension	a/../b	N
+parent	a/../b	Sa/..
+is_absolute	a/../b	false
+with_extension	a/../b		a/../b
+with_extension	a/../b	rs	a/../b.rs
+with_extension	a/../b	tar.gz	a/../b.tar.gz
+with_extension	a/../b	x	a/../b.x
+with_file_name	a/../b	new	a/..\\new
+with_file_name	a/../b	new.txt	a/..\\new.txt
+with_file_name	a/../b		a/..\\
+with_file_name	a/../b	a/b	a/..\\a/b
+with_file_name	a/../b	/abs	/abs
+with_file_name	a/../b	C:\\abs	C:\\abs
+with_file_name	a/../b	\\rooted	\\rooted
+components	a/b/..	N:a|N:b|D:..
+file_name	a/b/..	N
+file_stem	a/b/..	N
+extension	a/b/..	N
+parent	a/b/..	Sa/b
+is_absolute	a/b/..	false
+with_extension	a/b/..		a/b/..
+with_extension	a/b/..	rs	a/b/..
+with_extension	a/b/..	tar.gz	a/b/..
+with_extension	a/b/..	x	a/b/..
+with_file_name	a/b/..	new	a/b/..\\new
+with_file_name	a/b/..	new.txt	a/b/..\\new.txt
+with_file_name	a/b/..		a/b/..\\
+with_file_name	a/b/..	a/b	a/b/..\\a/b
+with_file_name	a/b/..	/abs	/abs
+with_file_name	a/b/..	C:\\abs	C:\\abs
+with_file_name	a/b/..	\\rooted	\\rooted
+components	../a	D:..|N:a
+file_name	../a	Sa
+file_stem	../a	Sa
+extension	../a	N
+parent	../a	S..
+is_absolute	../a	false
+with_extension	../a		../a
+with_extension	../a	rs	../a.rs
+with_extension	../a	tar.gz	../a.tar.gz
+with_extension	../a	x	../a.x
+with_file_name	../a	new	..\\new
+with_file_name	../a	new.txt	..\\new.txt
+with_file_name	../a		..\\
+with_file_name	../a	a/b	..\\a/b
+with_file_name	../a	/abs	/abs
+with_file_name	../a	C:\\abs	C:\\abs
+with_file_name	../a	\\rooted	\\rooted
+components	./a	C:.|N:a
+file_name	./a	Sa
+file_stem	./a	Sa
+extension	./a	N
+parent	./a	S.
+is_absolute	./a	false
+with_extension	./a		./a
+with_extension	./a	rs	./a.rs
+with_extension	./a	tar.gz	./a.tar.gz
+with_extension	./a	x	./a.x
+with_file_name	./a	new	.\\new
+with_file_name	./a	new.txt	.\\new.txt
+with_file_name	./a		.\\
+with_file_name	./a	a/b	.\\a/b
+with_file_name	./a	/abs	/abs
+with_file_name	./a	C:\\abs	C:\\abs
+with_file_name	./a	\\rooted	\\rooted
+components	./	C:.
+file_name	./	N
+file_stem	./	N
+extension	./	N
+parent	./	S
+is_absolute	./	false
+with_extension	./		./
+with_extension	./	rs	./
+with_extension	./	tar.gz	./
+with_extension	./	x	./
+with_file_name	./	new	./new
+with_file_name	./	new.txt	./new.txt
+with_file_name	./		./
+with_file_name	./	a/b	./a/b
+with_file_name	./	/abs	/abs
+with_file_name	./	C:\\abs	C:\\abs
+with_file_name	./	\\rooted	\\rooted
+components	/..	R:|D:..
+file_name	/..	N
+file_stem	/..	N
+extension	/..	N
+parent	/..	S/
+is_absolute	/..	false
+with_extension	/..		/..
+with_extension	/..	rs	/..
+with_extension	/..	tar.gz	/..
+with_extension	/..	x	/..
+with_file_name	/..	new	/..\\new
+with_file_name	/..	new.txt	/..\\new.txt
+with_file_name	/..		/..\\
+with_file_name	/..	a/b	/..\\a/b
+with_file_name	/..	/abs	/abs
+with_file_name	/..	C:\\abs	C:\\abs
+with_file_name	/..	\\rooted	\\rooted
+components	a/.	N:a
+file_name	a/.	Sa
+file_stem	a/.	Sa
+extension	a/.	N
+parent	a/.	S
+is_absolute	a/.	false
+with_extension	a/.		a
+with_extension	a/.	rs	a.rs
+with_extension	a/.	tar.gz	a.tar.gz
+with_extension	a/.	x	a.x
+with_file_name	a/.	new	new
+with_file_name	a/.	new.txt	new.txt
+with_file_name	a/.		
+with_file_name	a/.	a/b	a/b
+with_file_name	a/.	/abs	/abs
+with_file_name	a/.	C:\\abs	C:\\abs
+with_file_name	a/.	\\rooted	\\rooted
+components	a/b/.	N:a|N:b
+file_name	a/b/.	Sb
+file_stem	a/b/.	Sb
+extension	a/b/.	N
+parent	a/b/.	Sa
+is_absolute	a/b/.	false
+with_extension	a/b/.		a/b
+with_extension	a/b/.	rs	a/b.rs
+with_extension	a/b/.	tar.gz	a/b.tar.gz
+with_extension	a/b/.	x	a/b.x
+with_file_name	a/b/.	new	a\\new
+with_file_name	a/b/.	new.txt	a\\new.txt
+with_file_name	a/b/.		a\\
+with_file_name	a/b/.	a/b	a\\a/b
+with_file_name	a/b/.	/abs	/abs
+with_file_name	a/b/.	C:\\abs	C:\\abs
+with_file_name	a/b/.	\\rooted	\\rooted
+components	foo.txt	N:foo.txt
+file_name	foo.txt	Sfoo.txt
+file_stem	foo.txt	Sfoo
+extension	foo.txt	Stxt
+parent	foo.txt	S
+is_absolute	foo.txt	false
+with_extension	foo.txt		foo
+with_extension	foo.txt	rs	foo.rs
+with_extension	foo.txt	tar.gz	foo.tar.gz
+with_extension	foo.txt	x	foo.x
+with_file_name	foo.txt	new	new
+with_file_name	foo.txt	new.txt	new.txt
+with_file_name	foo.txt		
+with_file_name	foo.txt	a/b	a/b
+with_file_name	foo.txt	/abs	/abs
+with_file_name	foo.txt	C:\\abs	C:\\abs
+with_file_name	foo.txt	\\rooted	\\rooted
+components	foo.	N:foo.
+file_name	foo.	Sfoo.
+file_stem	foo.	Sfoo
+extension	foo.	S
+parent	foo.	S
+is_absolute	foo.	false
+with_extension	foo.		foo
+with_extension	foo.	rs	foo.rs
+with_extension	foo.	tar.gz	foo.tar.gz
+with_extension	foo.	x	foo.x
+with_file_name	foo.	new	new
+with_file_name	foo.	new.txt	new.txt
+with_file_name	foo.		
+with_file_name	foo.	a/b	a/b
+with_file_name	foo.	/abs	/abs
+with_file_name	foo.	C:\\abs	C:\\abs
+with_file_name	foo.	\\rooted	\\rooted
+components	.bashrc	N:.bashrc
+file_name	.bashrc	S.bashrc
+file_stem	.bashrc	S.bashrc
+extension	.bashrc	N
+parent	.bashrc	S
+is_absolute	.bashrc	false
+with_extension	.bashrc		.bashrc
+with_extension	.bashrc	rs	.bashrc.rs
+with_extension	.bashrc	tar.gz	.bashrc.tar.gz
+with_extension	.bashrc	x	.bashrc.x
+with_file_name	.bashrc	new	new
+with_file_name	.bashrc	new.txt	new.txt
+with_file_name	.bashrc		
+with_file_name	.bashrc	a/b	a/b
+with_file_name	.bashrc	/abs	/abs
+with_file_name	.bashrc	C:\\abs	C:\\abs
+with_file_name	.bashrc	\\rooted	\\rooted
+components	.bashrc.bak	N:.bashrc.bak
+file_name	.bashrc.bak	S.bashrc.bak
+file_stem	.bashrc.bak	S.bashrc
+extension	.bashrc.bak	Sbak
+parent	.bashrc.bak	S
+is_absolute	.bashrc.bak	false
+with_extension	.bashrc.bak		.bashrc
+with_extension	.bashrc.bak	rs	.bashrc.rs
+with_extension	.bashrc.bak	tar.gz	.bashrc.tar.gz
+with_extension	.bashrc.bak	x	.bashrc.x
+with_file_name	.bashrc.bak	new	new
+with_file_name	.bashrc.bak	new.txt	new.txt
+with_file_name	.bashrc.bak		
+with_file_name	.bashrc.bak	a/b	a/b
+with_file_name	.bashrc.bak	/abs	/abs
+with_file_name	.bashrc.bak	C:\\abs	C:\\abs
+with_file_name	.bashrc.bak	\\rooted	\\rooted
+components	a.b.c	N:a.b.c
+file_name	a.b.c	Sa.b.c
+file_stem	a.b.c	Sa.b
+extension	a.b.c	Sc
+parent	a.b.c	S
+is_absolute	a.b.c	false
+with_extension	a.b.c		a.b
+with_extension	a.b.c	rs	a.b.rs
+with_extension	a.b.c	tar.gz	a.b.tar.gz
+with_extension	a.b.c	x	a.b.x
+with_file_name	a.b.c	new	new
+with_file_name	a.b.c	new.txt	new.txt
+with_file_name	a.b.c		
+with_file_name	a.b.c	a/b	a/b
+with_file_name	a.b.c	/abs	/abs
+with_file_name	a.b.c	C:\\abs	C:\\abs
+with_file_name	a.b.c	\\rooted	\\rooted
+components	dir/foo.tar.gz	N:dir|N:foo.tar.gz
+file_name	dir/foo.tar.gz	Sfoo.tar.gz
+file_stem	dir/foo.tar.gz	Sfoo.tar
+extension	dir/foo.tar.gz	Sgz
+parent	dir/foo.tar.gz	Sdir
+is_absolute	dir/foo.tar.gz	false
+with_extension	dir/foo.tar.gz		dir/foo.tar
+with_extension	dir/foo.tar.gz	rs	dir/foo.tar.rs
+with_extension	dir/foo.tar.gz	tar.gz	dir/foo.tar.tar.gz
+with_extension	dir/foo.tar.gz	x	dir/foo.tar.x
+with_file_name	dir/foo.tar.gz	new	dir\\new
+with_file_name	dir/foo.tar.gz	new.txt	dir\\new.txt
+with_file_name	dir/foo.tar.gz		dir\\
+with_file_name	dir/foo.tar.gz	a/b	dir\\a/b
+with_file_name	dir/foo.tar.gz	/abs	/abs
+with_file_name	dir/foo.tar.gz	C:\\abs	C:\\abs
+with_file_name	dir/foo.tar.gz	\\rooted	\\rooted
+components	dir/.hidden	N:dir|N:.hidden
+file_name	dir/.hidden	S.hidden
+file_stem	dir/.hidden	S.hidden
+extension	dir/.hidden	N
+parent	dir/.hidden	Sdir
+is_absolute	dir/.hidden	false
+with_extension	dir/.hidden		dir/.hidden
+with_extension	dir/.hidden	rs	dir/.hidden.rs
+with_extension	dir/.hidden	tar.gz	dir/.hidden.tar.gz
+with_extension	dir/.hidden	x	dir/.hidden.x
+with_file_name	dir/.hidden	new	dir\\new
+with_file_name	dir/.hidden	new.txt	dir\\new.txt
+with_file_name	dir/.hidden		dir\\
+with_file_name	dir/.hidden	a/b	dir\\a/b
+with_file_name	dir/.hidden	/abs	/abs
+with_file_name	dir/.hidden	C:\\abs	C:\\abs
+with_file_name	dir/.hidden	\\rooted	\\rooted
+components	dir/..	N:dir|D:..
+file_name	dir/..	N
+file_stem	dir/..	N
+extension	dir/..	N
+parent	dir/..	Sdir
+is_absolute	dir/..	false
+with_extension	dir/..		dir/..
+with_extension	dir/..	rs	dir/..
+with_extension	dir/..	tar.gz	dir/..
+with_extension	dir/..	x	dir/..
+with_file_name	dir/..	new	dir/..\\new
+with_file_name	dir/..	new.txt	dir/..\\new.txt
+with_file_name	dir/..		dir/..\\
+with_file_name	dir/..	a/b	dir/..\\a/b
+with_file_name	dir/..	/abs	/abs
+with_file_name	dir/..	C:\\abs	C:\\abs
+with_file_name	dir/..	\\rooted	\\rooted
+components	dir/.	N:dir
+file_name	dir/.	Sdir
+file_stem	dir/.	Sdir
+extension	dir/.	N
+parent	dir/.	S
+is_absolute	dir/.	false
+with_extension	dir/.		dir
+with_extension	dir/.	rs	dir.rs
+with_extension	dir/.	tar.gz	dir.tar.gz
+with_extension	dir/.	x	dir.x
+with_file_name	dir/.	new	new
+with_file_name	dir/.	new.txt	new.txt
+with_file_name	dir/.		
+with_file_name	dir/.	a/b	a/b
+with_file_name	dir/.	/abs	/abs
+with_file_name	dir/.	C:\\abs	C:\\abs
+with_file_name	dir/.	\\rooted	\\rooted
+components	dir/foo.	N:dir|N:foo.
+file_name	dir/foo.	Sfoo.
+file_stem	dir/foo.	Sfoo
+extension	dir/foo.	S
+parent	dir/foo.	Sdir
+is_absolute	dir/foo.	false
+with_extension	dir/foo.		dir/foo
+with_extension	dir/foo.	rs	dir/foo.rs
+with_extension	dir/foo.	tar.gz	dir/foo.tar.gz
+with_extension	dir/foo.	x	dir/foo.x
+with_file_name	dir/foo.	new	dir\\new
+with_file_name	dir/foo.	new.txt	dir\\new.txt
+with_file_name	dir/foo.		dir\\
+with_file_name	dir/foo.	a/b	dir\\a/b
+with_file_name	dir/foo.	/abs	/abs
+with_file_name	dir/foo.	C:\\abs	C:\\abs
+with_file_name	dir/foo.	\\rooted	\\rooted
+components	...	N:...
+file_name	...	S...
+file_stem	...	S..
+extension	...	S
+parent	...	S
+is_absolute	...	false
+with_extension	...		..
+with_extension	...	rs	...rs
+with_extension	...	tar.gz	...tar.gz
+with_extension	...	x	...x
+with_file_name	...	new	new
+with_file_name	...	new.txt	new.txt
+with_file_name	...		
+with_file_name	...	a/b	a/b
+with_file_name	...	/abs	/abs
+with_file_name	...	C:\\abs	C:\\abs
+with_file_name	...	\\rooted	\\rooted
+components	a/.../b	N:a|N:...|N:b
+file_name	a/.../b	Sb
+file_stem	a/.../b	Sb
+extension	a/.../b	N
+parent	a/.../b	Sa/...
+is_absolute	a/.../b	false
+with_extension	a/.../b		a/.../b
+with_extension	a/.../b	rs	a/.../b.rs
+with_extension	a/.../b	tar.gz	a/.../b.tar.gz
+with_extension	a/.../b	x	a/.../b.x
+with_file_name	a/.../b	new	a/...\\new
+with_file_name	a/.../b	new.txt	a/...\\new.txt
+with_file_name	a/.../b		a/...\\
+with_file_name	a/.../b	a/b	a/...\\a/b
+with_file_name	a/.../b	/abs	/abs
+with_file_name	a/.../b	C:\\abs	C:\\abs
+with_file_name	a/.../b	\\rooted	\\rooted
+components	é/ü.txt	N:é|N:ü.txt
+file_name	é/ü.txt	Sü.txt
+file_stem	é/ü.txt	Sü
+extension	é/ü.txt	Stxt
+parent	é/ü.txt	Sé
+is_absolute	é/ü.txt	false
+with_extension	é/ü.txt		é/ü
+with_extension	é/ü.txt	rs	é/ü.rs
+with_extension	é/ü.txt	tar.gz	é/ü.tar.gz
+with_extension	é/ü.txt	x	é/ü.x
+with_file_name	é/ü.txt	new	é\\new
+with_file_name	é/ü.txt	new.txt	é\\new.txt
+with_file_name	é/ü.txt		é\\
+with_file_name	é/ü.txt	a/b	é\\a/b
+with_file_name	é/ü.txt	/abs	/abs
+with_file_name	é/ü.txt	C:\\abs	C:\\abs
+with_file_name	é/ü.txt	\\rooted	\\rooted
+components	x.y/z	N:x.y|N:z
+file_name	x.y/z	Sz
+file_stem	x.y/z	Sz
+extension	x.y/z	N
+parent	x.y/z	Sx.y
+is_absolute	x.y/z	false
+with_extension	x.y/z		x.y/z
+with_extension	x.y/z	rs	x.y/z.rs
+with_extension	x.y/z	tar.gz	x.y/z.tar.gz
+with_extension	x.y/z	x	x.y/z.x
+with_file_name	x.y/z	new	x.y\\new
+with_file_name	x.y/z	new.txt	x.y\\new.txt
+with_file_name	x.y/z		x.y\\
+with_file_name	x.y/z	a/b	x.y\\a/b
+with_file_name	x.y/z	/abs	/abs
+with_file_name	x.y/z	C:\\abs	C:\\abs
+with_file_name	x.y/z	\\rooted	\\rooted
+components	x.y/	N:x.y
+file_name	x.y/	Sx.y
+file_stem	x.y/	Sx
+extension	x.y/	Sy
+parent	x.y/	S
+is_absolute	x.y/	false
+with_extension	x.y/		x
+with_extension	x.y/	rs	x.rs
+with_extension	x.y/	tar.gz	x.tar.gz
+with_extension	x.y/	x	x.x
+with_file_name	x.y/	new	new
+with_file_name	x.y/	new.txt	new.txt
+with_file_name	x.y/		
+with_file_name	x.y/	a/b	a/b
+with_file_name	x.y/	/abs	/abs
+with_file_name	x.y/	C:\\abs	C:\\abs
+with_file_name	x.y/	\\rooted	\\rooted
+components	/a/b/c	R:|N:a|N:b|N:c
+file_name	/a/b/c	Sc
+file_stem	/a/b/c	Sc
+extension	/a/b/c	N
+parent	/a/b/c	S/a/b
+is_absolute	/a/b/c	false
+with_extension	/a/b/c		/a/b/c
+with_extension	/a/b/c	rs	/a/b/c.rs
+with_extension	/a/b/c	tar.gz	/a/b/c.tar.gz
+with_extension	/a/b/c	x	/a/b/c.x
+with_file_name	/a/b/c	new	/a/b\\new
+with_file_name	/a/b/c	new.txt	/a/b\\new.txt
+with_file_name	/a/b/c		/a/b\\
+with_file_name	/a/b/c	a/b	/a/b\\a/b
+with_file_name	/a/b/c	/abs	/abs
+with_file_name	/a/b/c	C:\\abs	C:\\abs
+with_file_name	/a/b/c	\\rooted	\\rooted
+components	a\\b	N:a|N:b
+file_name	a\\b	Sb
+file_stem	a\\b	Sb
+extension	a\\b	N
+parent	a\\b	Sa
+is_absolute	a\\b	false
+with_extension	a\\b		a\\b
+with_extension	a\\b	rs	a\\b.rs
+with_extension	a\\b	tar.gz	a\\b.tar.gz
+with_extension	a\\b	x	a\\b.x
+with_file_name	a\\b	new	a\\new
+with_file_name	a\\b	new.txt	a\\new.txt
+with_file_name	a\\b		a\\
+with_file_name	a\\b	a/b	a\\a/b
+with_file_name	a\\b	/abs	/abs
+with_file_name	a\\b	C:\\abs	C:\\abs
+with_file_name	a\\b	\\rooted	\\rooted
+components	a\\b\\c.txt	N:a|N:b|N:c.txt
+file_name	a\\b\\c.txt	Sc.txt
+file_stem	a\\b\\c.txt	Sc
+extension	a\\b\\c.txt	Stxt
+parent	a\\b\\c.txt	Sa\\b
+is_absolute	a\\b\\c.txt	false
+with_extension	a\\b\\c.txt		a\\b\\c
+with_extension	a\\b\\c.txt	rs	a\\b\\c.rs
+with_extension	a\\b\\c.txt	tar.gz	a\\b\\c.tar.gz
+with_extension	a\\b\\c.txt	x	a\\b\\c.x
+with_file_name	a\\b\\c.txt	new	a\\b\\new
+with_file_name	a\\b\\c.txt	new.txt	a\\b\\new.txt
+with_file_name	a\\b\\c.txt		a\\b\\
+with_file_name	a\\b\\c.txt	a/b	a\\b\\a/b
+with_file_name	a\\b\\c.txt	/abs	/abs
+with_file_name	a\\b\\c.txt	C:\\abs	C:\\abs
+with_file_name	a\\b\\c.txt	\\rooted	\\rooted
+components	\\a	R:|N:a
+file_name	\\a	Sa
+file_stem	\\a	Sa
+extension	\\a	N
+parent	\\a	S\\
+is_absolute	\\a	false
+with_extension	\\a		\\a
+with_extension	\\a	rs	\\a.rs
+with_extension	\\a	tar.gz	\\a.tar.gz
+with_extension	\\a	x	\\a.x
+with_file_name	\\a	new	\\new
+with_file_name	\\a	new.txt	\\new.txt
+with_file_name	\\a		\\
+with_file_name	\\a	a/b	\\a/b
+with_file_name	\\a	/abs	/abs
+with_file_name	\\a	C:\\abs	C:\\abs
+with_file_name	\\a	\\rooted	\\rooted
+components	\\\\	R:
+file_name	\\\\	N
+file_stem	\\\\	N
+extension	\\\\	N
+parent	\\\\	N
+is_absolute	\\\\	false
+with_extension	\\\\		\\\\
+with_extension	\\\\	rs	\\\\
+with_extension	\\\\	tar.gz	\\\\
+with_extension	\\\\	x	\\\\
+with_file_name	\\\\	new	\\\\new
+with_file_name	\\\\	new.txt	\\\\new.txt
+with_file_name	\\\\		\\\\
+with_file_name	\\\\	a/b	\\\\a/b
+with_file_name	\\\\	/abs	/abs
+with_file_name	\\\\	C:\\abs	C:\\abs
+with_file_name	\\\\	\\rooted	\\rooted
+components	C:	P:C:
+file_name	C:	N
+file_stem	C:	N
+extension	C:	N
+parent	C:	N
+is_absolute	C:	false
+with_extension	C:		C:
+with_extension	C:	rs	C:
+with_extension	C:	tar.gz	C:
+with_extension	C:	x	C:
+with_file_name	C:	new	C:new
+with_file_name	C:	new.txt	C:new.txt
+with_file_name	C:		C:
+with_file_name	C:	a/b	C:a/b
+with_file_name	C:	/abs	C:/abs
+with_file_name	C:	C:\\abs	C:\\abs
+with_file_name	C:	\\rooted	C:\\rooted
+components	C:a	P:C:|N:a
+file_name	C:a	Sa
+file_stem	C:a	Sa
+extension	C:a	N
+parent	C:a	SC:
+is_absolute	C:a	false
+with_extension	C:a		C:a
+with_extension	C:a	rs	C:a.rs
+with_extension	C:a	tar.gz	C:a.tar.gz
+with_extension	C:a	x	C:a.x
+with_file_name	C:a	new	C:new
+with_file_name	C:a	new.txt	C:new.txt
+with_file_name	C:a		C:
+with_file_name	C:a	a/b	C:a/b
+with_file_name	C:a	/abs	C:/abs
+with_file_name	C:a	C:\\abs	C:\\abs
+with_file_name	C:a	\\rooted	C:\\rooted
+components	C:\\	P:C:|R:
+file_name	C:\\	N
+file_stem	C:\\	N
+extension	C:\\	N
+parent	C:\\	N
+is_absolute	C:\\	true
+with_extension	C:\\		C:\\
+with_extension	C:\\	rs	C:\\
+with_extension	C:\\	tar.gz	C:\\
+with_extension	C:\\	x	C:\\
+with_file_name	C:\\	new	C:\\new
+with_file_name	C:\\	new.txt	C:\\new.txt
+with_file_name	C:\\		C:\\
+with_file_name	C:\\	a/b	C:\\a/b
+with_file_name	C:\\	/abs	C:/abs
+with_file_name	C:\\	C:\\abs	C:\\abs
+with_file_name	C:\\	\\rooted	C:\\rooted
+components	C:/	P:C:|R:
+file_name	C:/	N
+file_stem	C:/	N
+extension	C:/	N
+parent	C:/	N
+is_absolute	C:/	true
+with_extension	C:/		C:/
+with_extension	C:/	rs	C:/
+with_extension	C:/	tar.gz	C:/
+with_extension	C:/	x	C:/
+with_file_name	C:/	new	C:/new
+with_file_name	C:/	new.txt	C:/new.txt
+with_file_name	C:/		C:/
+with_file_name	C:/	a/b	C:/a/b
+with_file_name	C:/	/abs	C:/abs
+with_file_name	C:/	C:\\abs	C:\\abs
+with_file_name	C:/	\\rooted	C:\\rooted
+components	C:\\a	P:C:|R:|N:a
+file_name	C:\\a	Sa
+file_stem	C:\\a	Sa
+extension	C:\\a	N
+parent	C:\\a	SC:\\
+is_absolute	C:\\a	true
+with_extension	C:\\a		C:\\a
+with_extension	C:\\a	rs	C:\\a.rs
+with_extension	C:\\a	tar.gz	C:\\a.tar.gz
+with_extension	C:\\a	x	C:\\a.x
+with_file_name	C:\\a	new	C:\\new
+with_file_name	C:\\a	new.txt	C:\\new.txt
+with_file_name	C:\\a		C:\\
+with_file_name	C:\\a	a/b	C:\\a/b
+with_file_name	C:\\a	/abs	C:/abs
+with_file_name	C:\\a	C:\\abs	C:\\abs
+with_file_name	C:\\a	\\rooted	C:\\rooted
+components	C:/a/b	P:C:|R:|N:a|N:b
+file_name	C:/a/b	Sb
+file_stem	C:/a/b	Sb
+extension	C:/a/b	N
+parent	C:/a/b	SC:/a
+is_absolute	C:/a/b	true
+with_extension	C:/a/b		C:/a/b
+with_extension	C:/a/b	rs	C:/a/b.rs
+with_extension	C:/a/b	tar.gz	C:/a/b.tar.gz
+with_extension	C:/a/b	x	C:/a/b.x
+with_file_name	C:/a/b	new	C:/a\\new
+with_file_name	C:/a/b	new.txt	C:/a\\new.txt
+with_file_name	C:/a/b		C:/a\\
+with_file_name	C:/a/b	a/b	C:/a\\a/b
+with_file_name	C:/a/b	/abs	C:/abs
+with_file_name	C:/a/b	C:\\abs	C:\\abs
+with_file_name	C:/a/b	\\rooted	C:\\rooted
+components	c:\\a\\b.txt	P:c:|R:|N:a|N:b.txt
+file_name	c:\\a\\b.txt	Sb.txt
+file_stem	c:\\a\\b.txt	Sb
+extension	c:\\a\\b.txt	Stxt
+parent	c:\\a\\b.txt	Sc:\\a
+is_absolute	c:\\a\\b.txt	true
+with_extension	c:\\a\\b.txt		c:\\a\\b
+with_extension	c:\\a\\b.txt	rs	c:\\a\\b.rs
+with_extension	c:\\a\\b.txt	tar.gz	c:\\a\\b.tar.gz
+with_extension	c:\\a\\b.txt	x	c:\\a\\b.x
+with_file_name	c:\\a\\b.txt	new	c:\\a\\new
+with_file_name	c:\\a\\b.txt	new.txt	c:\\a\\new.txt
+with_file_name	c:\\a\\b.txt		c:\\a\\
+with_file_name	c:\\a\\b.txt	a/b	c:\\a\\a/b
+with_file_name	c:\\a\\b.txt	/abs	c:/abs
+with_file_name	c:\\a\\b.txt	C:\\abs	C:\\abs
+with_file_name	c:\\a\\b.txt	\\rooted	c:\\rooted
+components	C:..	P:C:|D:..
+file_name	C:..	N
+file_stem	C:..	N
+extension	C:..	N
+parent	C:..	SC:
+is_absolute	C:..	false
+with_extension	C:..		C:..
+with_extension	C:..	rs	C:..
+with_extension	C:..	tar.gz	C:..
+with_extension	C:..	x	C:..
+with_file_name	C:..	new	C:..\\new
+with_file_name	C:..	new.txt	C:..\\new.txt
+with_file_name	C:..		C:..\\
+with_file_name	C:..	a/b	C:..\\a/b
+with_file_name	C:..	/abs	C:/abs
+with_file_name	C:..	C:\\abs	C:\\abs
+with_file_name	C:..	\\rooted	C:\\rooted
+components	C:.\\a	P:C:|N:a
+file_name	C:.\\a	Sa
+file_stem	C:.\\a	Sa
+extension	C:.\\a	N
+parent	C:.\\a	SC:.
+is_absolute	C:.\\a	false
+with_extension	C:.\\a		C:.\\a
+with_extension	C:.\\a	rs	C:.\\a.rs
+with_extension	C:.\\a	tar.gz	C:.\\a.tar.gz
+with_extension	C:.\\a	x	C:.\\a.x
+with_file_name	C:.\\a	new	C:.\\new
+with_file_name	C:.\\a	new.txt	C:.\\new.txt
+with_file_name	C:.\\a		C:.\\
+with_file_name	C:.\\a	a/b	C:.\\a/b
+with_file_name	C:.\\a	/abs	C:/abs
+with_file_name	C:.\\a	C:\\abs	C:\\abs
+with_file_name	C:.\\a	\\rooted	C:\\rooted
+components	C:\\..	P:C:|R:|D:..
+file_name	C:\\..	N
+file_stem	C:\\..	N
+extension	C:\\..	N
+parent	C:\\..	SC:\\
+is_absolute	C:\\..	true
+with_extension	C:\\..		C:\\..
+with_extension	C:\\..	rs	C:\\..
+with_extension	C:\\..	tar.gz	C:\\..
+with_extension	C:\\..	x	C:\\..
+with_file_name	C:\\..	new	C:\\..\\new
+with_file_name	C:\\..	new.txt	C:\\..\\new.txt
+with_file_name	C:\\..		C:\\..\\
+with_file_name	C:\\..	a/b	C:\\..\\a/b
+with_file_name	C:\\..	/abs	C:/abs
+with_file_name	C:\\..	C:\\abs	C:\\abs
+with_file_name	C:\\..	\\rooted	C:\\rooted
+components	\\\\host\\share	P:\\\\host\\share|R:
+file_name	\\\\host\\share	N
+file_stem	\\\\host\\share	N
+extension	\\\\host\\share	N
+parent	\\\\host\\share	N
+is_absolute	\\\\host\\share	true
+with_extension	\\\\host\\share		\\\\host\\share
+with_extension	\\\\host\\share	rs	\\\\host\\share
+with_extension	\\\\host\\share	tar.gz	\\\\host\\share
+with_extension	\\\\host\\share	x	\\\\host\\share
+with_file_name	\\\\host\\share	new	\\\\host\\share\\new
+with_file_name	\\\\host\\share	new.txt	\\\\host\\share\\new.txt
+with_file_name	\\\\host\\share		\\\\host\\share\\
+with_file_name	\\\\host\\share	a/b	\\\\host\\share\\a/b
+with_file_name	\\\\host\\share	/abs	\\\\host\\share/abs
+with_file_name	\\\\host\\share	C:\\abs	C:\\abs
+with_file_name	\\\\host\\share	\\rooted	\\\\host\\share\\rooted
+components	\\\\host\\share\\	P:\\\\host\\share|R:
+file_name	\\\\host\\share\\	N
+file_stem	\\\\host\\share\\	N
+extension	\\\\host\\share\\	N
+parent	\\\\host\\share\\	N
+is_absolute	\\\\host\\share\\	true
+with_extension	\\\\host\\share\\		\\\\host\\share\\
+with_extension	\\\\host\\share\\	rs	\\\\host\\share\\
+with_extension	\\\\host\\share\\	tar.gz	\\\\host\\share\\
+with_extension	\\\\host\\share\\	x	\\\\host\\share\\
+with_file_name	\\\\host\\share\\	new	\\\\host\\share\\new
+with_file_name	\\\\host\\share\\	new.txt	\\\\host\\share\\new.txt
+with_file_name	\\\\host\\share\\		\\\\host\\share\\
+with_file_name	\\\\host\\share\\	a/b	\\\\host\\share\\a/b
+with_file_name	\\\\host\\share\\	/abs	\\\\host\\share/abs
+with_file_name	\\\\host\\share\\	C:\\abs	C:\\abs
+with_file_name	\\\\host\\share\\	\\rooted	\\\\host\\share\\rooted
+components	\\\\host\\share\\a\\b	P:\\\\host\\share|R:|N:a|N:b
+file_name	\\\\host\\share\\a\\b	Sb
+file_stem	\\\\host\\share\\a\\b	Sb
+extension	\\\\host\\share\\a\\b	N
+parent	\\\\host\\share\\a\\b	S\\\\host\\share\\a
+is_absolute	\\\\host\\share\\a\\b	true
+with_extension	\\\\host\\share\\a\\b		\\\\host\\share\\a\\b
+with_extension	\\\\host\\share\\a\\b	rs	\\\\host\\share\\a\\b.rs
+with_extension	\\\\host\\share\\a\\b	tar.gz	\\\\host\\share\\a\\b.tar.gz
+with_extension	\\\\host\\share\\a\\b	x	\\\\host\\share\\a\\b.x
+with_file_name	\\\\host\\share\\a\\b	new	\\\\host\\share\\a\\new
+with_file_name	\\\\host\\share\\a\\b	new.txt	\\\\host\\share\\a\\new.txt
+with_file_name	\\\\host\\share\\a\\b		\\\\host\\share\\a\\
+with_file_name	\\\\host\\share\\a\\b	a/b	\\\\host\\share\\a\\a/b
+with_file_name	\\\\host\\share\\a\\b	/abs	\\\\host\\share/abs
+with_file_name	\\\\host\\share\\a\\b	C:\\abs	C:\\abs
+with_file_name	\\\\host\\share\\a\\b	\\rooted	\\\\host\\share\\rooted
+components	//host/share/a	P://host/share|R:|N:a
+file_name	//host/share/a	Sa
+file_stem	//host/share/a	Sa
+extension	//host/share/a	N
+parent	//host/share/a	S//host/share/
+is_absolute	//host/share/a	true
+with_extension	//host/share/a		//host/share/a
+with_extension	//host/share/a	rs	//host/share/a.rs
+with_extension	//host/share/a	tar.gz	//host/share/a.tar.gz
+with_extension	//host/share/a	x	//host/share/a.x
+with_file_name	//host/share/a	new	//host/share/new
+with_file_name	//host/share/a	new.txt	//host/share/new.txt
+with_file_name	//host/share/a		//host/share/
+with_file_name	//host/share/a	a/b	//host/share/a/b
+with_file_name	//host/share/a	/abs	//host/share/abs
+with_file_name	//host/share/a	C:\\abs	C:\\abs
+with_file_name	//host/share/a	\\rooted	//host/share\\rooted
+components	\\\\?\\C:\\a\\b	P:\\\\?\\C:|R:|N:a|N:b
+file_name	\\\\?\\C:\\a\\b	Sb
+file_stem	\\\\?\\C:\\a\\b	Sb
+extension	\\\\?\\C:\\a\\b	N
+parent	\\\\?\\C:\\a\\b	S\\\\?\\C:\\a
+is_absolute	\\\\?\\C:\\a\\b	true
+with_extension	\\\\?\\C:\\a\\b		\\\\?\\C:\\a\\b
+with_extension	\\\\?\\C:\\a\\b	rs	\\\\?\\C:\\a\\b.rs
+with_extension	\\\\?\\C:\\a\\b	tar.gz	\\\\?\\C:\\a\\b.tar.gz
+with_extension	\\\\?\\C:\\a\\b	x	\\\\?\\C:\\a\\b.x
+with_file_name	\\\\?\\C:\\a\\b	new	\\\\?\\C:\\a\\new
+with_file_name	\\\\?\\C:\\a\\b	new.txt	\\\\?\\C:\\a\\new.txt
+with_file_name	\\\\?\\C:\\a\\b		\\\\?\\C:\\a\\
+with_file_name	\\\\?\\C:\\a\\b	a/b	\\\\?\\C:\\a\\a\\b
+with_file_name	\\\\?\\C:\\a\\b	/abs	\\\\?\\C:\\abs
+with_file_name	\\\\?\\C:\\a\\b	C:\\abs	C:\\abs
+with_file_name	\\\\?\\C:\\a\\b	\\rooted	\\\\?\\C:\\rooted
+components	\\\\?\\C:\\	P:\\\\?\\C:|R:
+file_name	\\\\?\\C:\\	N
+file_stem	\\\\?\\C:\\	N
+extension	\\\\?\\C:\\	N
+parent	\\\\?\\C:\\	N
+is_absolute	\\\\?\\C:\\	true
+with_extension	\\\\?\\C:\\		\\\\?\\C:\\
+with_extension	\\\\?\\C:\\	rs	\\\\?\\C:\\
+with_extension	\\\\?\\C:\\	tar.gz	\\\\?\\C:\\
+with_extension	\\\\?\\C:\\	x	\\\\?\\C:\\
+with_file_name	\\\\?\\C:\\	new	\\\\?\\C:\\new
+with_file_name	\\\\?\\C:\\	new.txt	\\\\?\\C:\\new.txt
+with_file_name	\\\\?\\C:\\		\\\\?\\C:\\
+with_file_name	\\\\?\\C:\\	a/b	\\\\?\\C:\\a\\b
+with_file_name	\\\\?\\C:\\	/abs	\\\\?\\C:\\abs
+with_file_name	\\\\?\\C:\\	C:\\abs	C:\\abs
+with_file_name	\\\\?\\C:\\	\\rooted	\\\\?\\C:\\rooted
+components	\\\\.\\COM1	P:\\\\.\\COM1|R:
+file_name	\\\\.\\COM1	N
+file_stem	\\\\.\\COM1	N
+extension	\\\\.\\COM1	N
+parent	\\\\.\\COM1	N
+is_absolute	\\\\.\\COM1	true
+with_extension	\\\\.\\COM1		\\\\.\\COM1
+with_extension	\\\\.\\COM1	rs	\\\\.\\COM1
+with_extension	\\\\.\\COM1	tar.gz	\\\\.\\COM1
+with_extension	\\\\.\\COM1	x	\\\\.\\COM1
+with_file_name	\\\\.\\COM1	new	\\\\.\\COM1\\new
+with_file_name	\\\\.\\COM1	new.txt	\\\\.\\COM1\\new.txt
+with_file_name	\\\\.\\COM1		\\\\.\\COM1\\
+with_file_name	\\\\.\\COM1	a/b	\\\\.\\COM1\\a/b
+with_file_name	\\\\.\\COM1	/abs	\\\\.\\COM1/abs
+with_file_name	\\\\.\\COM1	C:\\abs	C:\\abs
+with_file_name	\\\\.\\COM1	\\rooted	\\\\.\\COM1\\rooted
+components	1:\\a	N:1:|N:a
+file_name	1:\\a	Sa
+file_stem	1:\\a	Sa
+extension	1:\\a	N
+parent	1:\\a	S1:
+is_absolute	1:\\a	false
+with_extension	1:\\a		1:\\a
+with_extension	1:\\a	rs	1:\\a.rs
+with_extension	1:\\a	tar.gz	1:\\a.tar.gz
+with_extension	1:\\a	x	1:\\a.x
+with_file_name	1:\\a	new	1:\\new
+with_file_name	1:\\a	new.txt	1:\\new.txt
+with_file_name	1:\\a		1:\\
+with_file_name	1:\\a	a/b	1:\\a/b
+with_file_name	1:\\a	/abs	/abs
+with_file_name	1:\\a	C:\\abs	C:\\abs
+with_file_name	1:\\a	\\rooted	\\rooted
+components	ab:\\a	N:ab:|N:a
+file_name	ab:\\a	Sa
+file_stem	ab:\\a	Sa
+extension	ab:\\a	N
+parent	ab:\\a	Sab:
+is_absolute	ab:\\a	false
+with_extension	ab:\\a		ab:\\a
+with_extension	ab:\\a	rs	ab:\\a.rs
+with_extension	ab:\\a	tar.gz	ab:\\a.tar.gz
+with_extension	ab:\\a	x	ab:\\a.x
+with_file_name	ab:\\a	new	ab:\\new
+with_file_name	ab:\\a	new.txt	ab:\\new.txt
+with_file_name	ab:\\a		ab:\\
+with_file_name	ab:\\a	a/b	ab:\\a/b
+with_file_name	ab:\\a	/abs	/abs
+with_file_name	ab:\\a	C:\\abs	C:\\abs
+with_file_name	ab:\\a	\\rooted	\\rooted
+strip_prefix	a/b/c	a	Sb/c
+starts_with	a/b/c	a	true
+ends_with	a/b/c	a	false
+strip_prefix	a/b/c	a/b	Sc
+starts_with	a/b/c	a/b	true
+ends_with	a/b/c	a/b	false
+strip_prefix	a/b/c	a/b/c	S
+starts_with	a/b/c	a/b/c	true
+ends_with	a/b/c	a/b/c	true
+strip_prefix	a/b/c	a/b/c/d	N
+starts_with	a/b/c	a/b/c/d	false
+ends_with	a/b/c	a/b/c/d	false
+strip_prefix	a/b/c	b	N
+starts_with	a/b/c	b	false
+ends_with	a/b/c	b	false
+strip_prefix	/a/b	/	Sa/b
+starts_with	/a/b	/	true
+ends_with	/a/b	/	false
+strip_prefix	/a/b	a	N
+starts_with	/a/b	a	false
+ends_with	/a/b	a	false
+strip_prefix	a//b/./c	a/b	Sc
+starts_with	a//b/./c	a/b	true
+ends_with	a//b/./c	a/b	false
+strip_prefix	a/b/	a/b	S
+starts_with	a/b/	a/b	true
+ends_with	a/b/	a/b	true
+strip_prefix	a/b/c	c	N
+starts_with	a/b/c	c	false
+ends_with	a/b/c	c	true
+strip_prefix	a/b/c	b/c	N
+starts_with	a/b/c	b/c	false
+ends_with	a/b/c	b/c	true
+strip_prefix	a/b/c		Sa/b/c
+starts_with	a/b/c		true
+ends_with	a/b/c		true
+strip_prefix			S
+starts_with			true
+ends_with			true
+strip_prefix	/	/	S
+starts_with	/	/	true
+ends_with	/	/	true
+strip_prefix	./a	a	N
+starts_with	./a	a	false
+ends_with	./a	a	true
+strip_prefix	./a	.	Sa
+starts_with	./a	.	true
+ends_with	./a	.	false
+strip_prefix	a	./a	N
+starts_with	a	./a	false
+ends_with	a	./a	false
+strip_prefix	a/b.txt	b.txt	N
+starts_with	a/b.txt	b.txt	false
+ends_with	a/b.txt	b.txt	true
+strip_prefix	a/b.txt	b	N
+starts_with	a/b.txt	b	false
+ends_with	a/b.txt	b	false
+strip_prefix	C:\\a\\b	C:\\a	Sb
+starts_with	C:\\a\\b	C:\\a	true
+ends_with	C:\\a\\b	C:\\a	false
+strip_prefix	c:\\a\\b	C:\\a	Sb
+starts_with	c:\\a\\b	C:\\a	true
+ends_with	c:\\a\\b	C:\\a	false
+strip_prefix	C:\\a\\b	D:\\a	N
+starts_with	C:\\a\\b	D:\\a	false
+ends_with	C:\\a\\b	D:\\a	false
+strip_prefix	C:\\a\\b	\\a	N
+starts_with	C:\\a\\b	\\a	false
+ends_with	C:\\a\\b	\\a	false
+strip_prefix	C:\\a\\b	a\\b	N
+starts_with	C:\\a\\b	a\\b	false
+ends_with	C:\\a\\b	a\\b	true
+strip_prefix	C:\\a\\b	b	N
+starts_with	C:\\a\\b	b	false
+ends_with	C:\\a\\b	b	true
+strip_prefix	\\\\h\\s\\a	\\\\h\\s	Sa
+starts_with	\\\\h\\s\\a	\\\\h\\s	true
+ends_with	\\\\h\\s\\a	\\\\h\\s	false
+strip_prefix	a\\b\\c	a/b	Sc
+starts_with	a\\b\\c	a/b	true
+ends_with	a\\b\\c	a/b	false
+strip_prefix	A\\B	a\\b	N
+starts_with	A\\B	a\\b	false
+ends_with	A\\B	a\\b	false
+strip_prefix	C:	C:	S
+starts_with	C:	C:	true
+ends_with	C:	C:	true
+strip_prefix	C:a	C:	Sa
+starts_with	C:a	C:	true
+ends_with	C:a	C:	false
+push	a	b	a\\b
+push	a/	b	a/b
+push		b	b
+push	/	b	/b
+push	a	/b	/b
+push	a		a\\
+push	a	../b	a\\../b
+push	a/b	c/d	a/b\\c/d
+push	C:	f	C:f
+push	C:\\	f	C:\\f
+push	C:\\a	f	C:\\a\\f
+push	C:a	f	C:a\\f
+push	C:\\a	\\f	C:\\f
+push	C:\\a	D:\\f	D:\\f
+push	C:\\a	D:f	D:f
+push	a	C:\\f	C:\\f
+push	\\\\h\\s	x	\\\\h\\s\\x
+push	\\\\h\\s\\	x	\\\\h\\s\\x
+push	a\\	b	a\\b
+push	a	\\b	\\b

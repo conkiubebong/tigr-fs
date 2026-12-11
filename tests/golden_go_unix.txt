@@ -1,0 +1,1152 @@
+clean		.
+base		.
+dir		.
+ext		
+splitdir		
+splitfile		
+isabs		false
+vol		
+islocal		false
+toslash		
+fromslash		
+clean	.	.
+base	.	.
+dir	.	.
+ext	.	.
+splitdir	.	
+splitfile	.	.
+isabs	.	false
+vol	.	
+islocal	.	true
+toslash	.	.
+fromslash	.	.
+clean	..	..
+base	..	..
+dir	..	.
+ext	..	.
+splitdir	..	
+splitfile	..	..
+isabs	..	false
+vol	..	
+islocal	..	false
+toslash	..	..
+fromslash	..	..
+clean	/	/
+base	/	/
+dir	/	/
+ext	/	
+splitdir	/	/
+splitfile	/	
+isabs	/	true
+vol	/	
+islocal	/	false
+toslash	/	/
+fromslash	/	/
+clean	//	/
+base	//	/
+dir	//	/
+ext	//	
+splitdir	//	//
+splitfile	//	
+isabs	//	true
+vol	//	
+islocal	//	false
+toslash	//	//
+fromslash	//	//
+clean	///	/
+base	///	/
+dir	///	/
+ext	///	
+splitdir	///	///
+splitfile	///	
+isabs	///	true
+vol	///	
+islocal	///	false
+toslash	///	///
+fromslash	///	///
+clean	a	a
+base	a	a
+dir	a	.
+ext	a	
+splitdir	a	
+splitfile	a	a
+isabs	a	false
+vol	a	
+islocal	a	true
+toslash	a	a
+fromslash	a	a
+clean	a/	a
+base	a/	a
+dir	a/	a
+ext	a/	
+splitdir	a/	a/
+splitfile	a/	
+isabs	a/	false
+vol	a/	
+islocal	a/	true
+toslash	a/	a/
+fromslash	a/	a/
+clean	a//	a
+base	a//	a
+dir	a//	a
+ext	a//	
+splitdir	a//	a//
+splitfile	a//	
+isabs	a//	false
+vol	a//	
+islocal	a//	true
+toslash	a//	a//
+fromslash	a//	a//
+clean	/a	/a
+base	/a	a
+dir	/a	/
+ext	/a	
+splitdir	/a	/
+splitfile	/a	a
+isabs	/a	true
+vol	/a	
+islocal	/a	false
+toslash	/a	/a
+fromslash	/a	/a
+clean	/a/	/a
+base	/a/	a
+dir	/a/	/a
+ext	/a/	
+splitdir	/a/	/a/
+splitfile	/a/	
+isabs	/a/	true
+vol	/a/	
+islocal	/a/	false
+toslash	/a/	/a/
+fromslash	/a/	/a/
+clean	//a	/a
+base	//a	a
+dir	//a	/
+ext	//a	
+splitdir	//a	//
+splitfile	//a	a
+isabs	//a	true
+vol	//a	
+islocal	//a	false
+toslash	//a	//a
+fromslash	//a	//a
+clean	a/b	a/b
+base	a/b	b
+dir	a/b	a
+ext	a/b	
+splitdir	a/b	a/
+splitfile	a/b	b
+isabs	a/b	false
+vol	a/b	
+islocal	a/b	true
+toslash	a/b	a/b
+fromslash	a/b	a/b
+clean	a/b/	a/b
+base	a/b/	b
+dir	a/b/	a/b
+ext	a/b/	
+splitdir	a/b/	a/b/
+splitfile	a/b/	
+isabs	a/b/	false
+vol	a/b/	
+islocal	a/b/	true
+toslash	a/b/	a/b/
+fromslash	a/b/	a/b/
+clean	a//b	a/b
+base	a//b	b
+dir	a//b	a
+ext	a//b	
+splitdir	a//b	a//
+splitfile	a//b	b
+isabs	a//b	false
+vol	a//b	
+islocal	a//b	true
+toslash	a//b	a//b
+fromslash	a//b	a//b
+clean	a/./b	a/b
+base	a/./b	b
+dir	a/./b	a
+ext	a/./b	
+splitdir	a/./b	a/./
+splitfile	a/./b	b
+isabs	a/./b	false
+vol	a/./b	
+islocal	a/./b	true
+toslash	a/./b	a/./b
+fromslash	a/./b	a/./b
+clean	a/../b	b
+base	a/../b	b
+dir	a/../b	.
+ext	a/../b	
+splitdir	a/../b	a/../
+splitfile	a/../b	b
+isabs	a/../b	false
+vol	a/../b	
+islocal	a/../b	true
+toslash	a/../b	a/../b
+fromslash	a/../b	a/../b
+clean	a/b/..	a
+base	a/b/..	..
+dir	a/b/..	a/b
+ext	a/b/..	.
+splitdir	a/b/..	a/b/
+splitfile	a/b/..	..
+isabs	a/b/..	false
+vol	a/b/..	
+islocal	a/b/..	true
+toslash	a/b/..	a/b/..
+fromslash	a/b/..	a/b/..
+clean	a/b/../..	.
+base	a/b/../..	..
+dir	a/b/../..	a
+ext	a/b/../..	.
+splitdir	a/b/../..	a/b/../
+splitfile	a/b/../..	..
+isabs	a/b/../..	false
+vol	a/b/../..	
+islocal	a/b/../..	true
+toslash	a/b/../..	a/b/../..
+fromslash	a/b/../..	a/b/../..
+clean	a/b/../../..	..
+base	a/b/../../..	..
+dir	a/b/../../..	.
+ext	a/b/../../..	.
+splitdir	a/b/../../..	a/b/../../
+splitfile	a/b/../../..	..
+isabs	a/b/../../..	false
+vol	a/b/../../..	
+islocal	a/b/../../..	false
+toslash	a/b/../../..	a/b/../../..
+fromslash	a/b/../../..	a/b/../../..
+clean	../a	../a
+base	../a	a
+dir	../a	..
+ext	../a	
+splitdir	../a	../
+splitfile	../a	a
+isabs	../a	false
+vol	../a	
+islocal	../a	false
+toslash	../a	../a
+fromslash	../a	../a
+clean	../..	../..
+base	../..	..
+dir	../..	..
+ext	../..	.
+splitdir	../..	../
+splitfile	../..	..
+isabs	../..	false
+vol	../..	
+islocal	../..	false
+toslash	../..	../..
+fromslash	../..	../..
+clean	../../a/b	../../a/b
+base	../../a/b	b
+dir	../../a/b	../../a
+ext	../../a/b	
+splitdir	../../a/b	../../a/
+splitfile	../../a/b	b
+isabs	../../a/b	false
+vol	../../a/b	
+islocal	../../a/b	false
+toslash	../../a/b	../../a/b
+fromslash	../../a/b	../../a/b
+clean	./a	a
+base	./a	a
+dir	./a	.
+ext	./a	
+splitdir	./a	./
+splitfile	./a	a
+isabs	./a	false
+vol	./a	
+islocal	./a	true
+toslash	./a	./a
+fromslash	./a	./a
+clean	./	.
+base	./	.
+dir	./	.
+ext	./	
+splitdir	./	./
+splitfile	./	
+isabs	./	false
+vol	./	
+islocal	./	true
+toslash	./	./
+fromslash	./	./
+clean	/..	/
+base	/..	..
+dir	/..	/
+ext	/..	.
+splitdir	/..	/
+splitfile	/..	..
+isabs	/..	true
+vol	/..	
+islocal	/..	false
+toslash	/..	/..
+fromslash	/..	/..
+clean	/../a	/a
+base	/../a	a
+dir	/../a	/
+ext	/../a	
+splitdir	/../a	/../
+splitfile	/../a	a
+isabs	/../a	true
+vol	/../a	
+islocal	/../a	false
+toslash	/../a	/../a
+fromslash	/../a	/../a
+clean	/a/..	/
+base	/a/..	..
+dir	/a/..	/a
+ext	/a/..	.
+splitdir	/a/..	/a/
+splitfile	/a/..	..
+isabs	/a/..	true
+vol	/a/..	
+islocal	/a/..	false
+toslash	/a/..	/a/..
+fromslash	/a/..	/a/..
+clean	/a/../..	/
+base	/a/../..	..
+dir	/a/../..	/
+ext	/a/../..	.
+splitdir	/a/../..	/a/../
+splitfile	/a/../..	..
+isabs	/a/../..	true
+vol	/a/../..	
+islocal	/a/../..	false
+toslash	/a/../..	/a/../..
+fromslash	/a/../..	/a/../..
+clean	a/b/c/d	a/b/c/d
+base	a/b/c/d	d
+dir	a/b/c/d	a/b/c
+ext	a/b/c/d	
+splitdir	a/b/c/d	a/b/c/
+splitfile	a/b/c/d	d
+isabs	a/b/c/d	false
+vol	a/b/c/d	
+islocal	a/b/c/d	true
+toslash	a/b/c/d	a/b/c/d
+fromslash	a/b/c/d	a/b/c/d
+clean	/a/b/c/d	/a/b/c/d
+base	/a/b/c/d	d
+dir	/a/b/c/d	/a/b/c
+ext	/a/b/c/d	
+splitdir	/a/b/c/d	/a/b/c/
+splitfile	/a/b/c/d	d
+isabs	/a/b/c/d	true
+vol	/a/b/c/d	
+islocal	/a/b/c/d	false
+toslash	/a/b/c/d	/a/b/c/d
+fromslash	/a/b/c/d	/a/b/c/d
+clean	/a/b/./c/../d/	/a/b/d
+base	/a/b/./c/../d/	d
+dir	/a/b/./c/../d/	/a/b/d
+ext	/a/b/./c/../d/	
+splitdir	/a/b/./c/../d/	/a/b/./c/../d/
+splitfile	/a/b/./c/../d/	
+isabs	/a/b/./c/../d/	true
+vol	/a/b/./c/../d/	
+islocal	/a/b/./c/../d/	false
+toslash	/a/b/./c/../d/	/a/b/./c/../d/
+fromslash	/a/b/./c/../d/	/a/b/./c/../d/
+clean	abc/def/../../ghi	ghi
+base	abc/def/../../ghi	ghi
+dir	abc/def/../../ghi	.
+ext	abc/def/../../ghi	
+splitdir	abc/def/../../ghi	abc/def/../../
+splitfile	abc/def/../../ghi	ghi
+isabs	abc/def/../../ghi	false
+vol	abc/def/../../ghi	
+islocal	abc/def/../../ghi	true
+toslash	abc/def/../../ghi	abc/def/../../ghi
+fromslash	abc/def/../../ghi	abc/def/../../ghi
+clean	a.b	a.b
+base	a.b	a.b
+dir	a.b	.
+ext	a.b	.b
+splitdir	a.b	
+splitfile	a.b	a.b
+isabs	a.b	false
+vol	a.b	
+islocal	a.b	true
+toslash	a.b	a.b
+fromslash	a.b	a.b
+clean	a.b/c.d	a.b/c.d
+base	a.b/c.d	c.d
+dir	a.b/c.d	a.b
+ext	a.b/c.d	.d
+splitdir	a.b/c.d	a.b/
+splitfile	a.b/c.d	c.d
+isabs	a.b/c.d	false
+vol	a.b/c.d	
+islocal	a.b/c.d	true
+toslash	a.b/c.d	a.b/c.d
+fromslash	a.b/c.d	a.b/c.d
+clean	a.b.c	a.b.c
+base	a.b.c	a.b.c
+dir	a.b.c	.
+ext	a.b.c	.c
+splitdir	a.b.c	
+splitfile	a.b.c	a.b.c
+isabs	a.b.c	false
+vol	a.b.c	
+islocal	a.b.c	true
+toslash	a.b.c	a.b.c
+fromslash	a.b.c	a.b.c
+clean	.hidden	.hidden
+base	.hidden	.hidden
+dir	.hidden	.
+ext	.hidden	.hidden
+splitdir	.hidden	
+splitfile	.hidden	.hidden
+isabs	.hidden	false
+vol	.hidden	
+islocal	.hidden	true
+toslash	.hidden	.hidden
+fromslash	.hidden	.hidden
+clean	dir/.hidden	dir/.hidden
+base	dir/.hidden	.hidden
+dir	dir/.hidden	dir
+ext	dir/.hidden	.hidden
+splitdir	dir/.hidden	dir/
+splitfile	dir/.hidden	.hidden
+isabs	dir/.hidden	false
+vol	dir/.hidden	
+islocal	dir/.hidden	true
+toslash	dir/.hidden	dir/.hidden
+fromslash	dir/.hidden	dir/.hidden
+clean	dir/.hidden.txt	dir/.hidden.txt
+base	dir/.hidden.txt	.hidden.txt
+dir	dir/.hidden.txt	dir
+ext	dir/.hidden.txt	.txt
+splitdir	dir/.hidden.txt	dir/
+splitfile	dir/.hidden.txt	.hidden.txt
+isabs	dir/.hidden.txt	false
+vol	dir/.hidden.txt	
+islocal	dir/.hidden.txt	true
+toslash	dir/.hidden.txt	dir/.hidden.txt
+fromslash	dir/.hidden.txt	dir/.hidden.txt
+clean	file.	file.
+base	file.	file.
+dir	file.	.
+ext	file.	.
+splitdir	file.	
+splitfile	file.	file.
+isabs	file.	false
+vol	file.	
+islocal	file.	true
+toslash	file.	file.
+fromslash	file.	file.
+clean	dir/file.	dir/file.
+base	dir/file.	file.
+dir	dir/file.	dir
+ext	dir/file.	.
+splitdir	dir/file.	dir/
+splitfile	dir/file.	file.
+isabs	dir/file.	false
+vol	dir/file.	
+islocal	dir/file.	true
+toslash	dir/file.	dir/file.
+fromslash	dir/file.	dir/file.
+clean	name.tar.gz	name.tar.gz
+base	name.tar.gz	name.tar.gz
+dir	name.tar.gz	.
+ext	name.tar.gz	.gz
+splitdir	name.tar.gz	
+splitfile	name.tar.gz	name.tar.gz
+isabs	name.tar.gz	false
+vol	name.tar.gz	
+islocal	name.tar.gz	true
+toslash	name.tar.gz	name.tar.gz
+fromslash	name.tar.gz	name.tar.gz
+clean	x/y.z/w	x/y.z/w
+base	x/y.z/w	w
+dir	x/y.z/w	x/y.z
+ext	x/y.z/w	
+splitdir	x/y.z/w	x/y.z/
+splitfile	x/y.z/w	w
+isabs	x/y.z/w	false
+vol	x/y.z/w	
+islocal	x/y.z/w	true
+toslash	x/y.z/w	x/y.z/w
+fromslash	x/y.z/w	x/y.z/w
+clean	x/y.z/	x/y.z
+base	x/y.z/	y.z
+dir	x/y.z/	x/y.z
+ext	x/y.z/	
+splitdir	x/y.z/	x/y.z/
+splitfile	x/y.z/	
+isabs	x/y.z/	false
+vol	x/y.z/	
+islocal	x/y.z/	true
+toslash	x/y.z/	x/y.z/
+fromslash	x/y.z/	x/y.z/
+clean	...	...
+base	...	...
+dir	...	.
+ext	...	.
+splitdir	...	
+splitfile	...	...
+isabs	...	false
+vol	...	
+islocal	...	true
+toslash	...	...
+fromslash	...	...
+clean	a/.../b	a/.../b
+base	a/.../b	b
+dir	a/.../b	a/...
+ext	a/.../b	
+splitdir	a/.../b	a/.../
+splitfile	a/.../b	b
+isabs	a/.../b	false
+vol	a/.../b	
+islocal	a/.../b	true
+toslash	a/.../b	a/.../b
+fromslash	a/.../b	a/.../b
+clean	a b/c d	a b/c d
+base	a b/c d	c d
+dir	a b/c d	a b
+ext	a b/c d	
+splitdir	a b/c d	a b/
+splitfile	a b/c d	c d
+isabs	a b/c d	false
+vol	a b/c d	
+islocal	a b/c d	true
+toslash	a b/c d	a b/c d
+fromslash	a b/c d	a b/c d
+clean	é/ü.txt	é/ü.txt
+base	é/ü.txt	ü.txt
+dir	é/ü.txt	é
+ext	é/ü.txt	.txt
+splitdir	é/ü.txt	é/
+splitfile	é/ü.txt	ü.txt
+isabs	é/ü.txt	false
+vol	é/ü.txt	
+islocal	é/ü.txt	true
+toslash	é/ü.txt	é/ü.txt
+fromslash	é/ü.txt	é/ü.txt
+clean	日本語/ファイル.txt	日本語/ファイル.txt
+base	日本語/ファイル.txt	ファイル.txt
+dir	日本語/ファイル.txt	日本語
+ext	日本語/ファイル.txt	.txt
+splitdir	日本語/ファイル.txt	日本語/
+splitfile	日本語/ファイル.txt	ファイル.txt
+isabs	日本語/ファイル.txt	false
+vol	日本語/ファイル.txt	
+islocal	日本語/ファイル.txt	true
+toslash	日本語/ファイル.txt	日本語/ファイル.txt
+fromslash	日本語/ファイル.txt	日本語/ファイル.txt
+clean	a/b\\c	a/b\\c
+base	a/b\\c	b\\c
+dir	a/b\\c	a
+ext	a/b\\c	
+splitdir	a/b\\c	a/
+splitfile	a/b\\c	b\\c
+isabs	a/b\\c	false
+vol	a/b\\c	
+islocal	a/b\\c	true
+toslash	a/b\\c	a/b\\c
+fromslash	a/b\\c	a/b\\c
+clean	\\a	\\a
+base	\\a	\\a
+dir	\\a	.
+ext	\\a	
+splitdir	\\a	
+splitfile	\\a	\\a
+isabs	\\a	false
+vol	\\a	
+islocal	\\a	true
+toslash	\\a	\\a
+fromslash	\\a	\\a
+clean	a\\b	a\\b
+base	a\\b	a\\b
+dir	a\\b	.
+ext	a\\b	
+splitdir	a\\b	
+splitfile	a\\b	a\\b
+isabs	a\\b	false
+vol	a\\b	
+islocal	a\\b	true
+toslash	a\\b	a\\b
+fromslash	a\\b	a\\b
+clean	a\\b\\c.txt	a\\b\\c.txt
+base	a\\b\\c.txt	a\\b\\c.txt
+dir	a\\b\\c.txt	.
+ext	a\\b\\c.txt	.txt
+splitdir	a\\b\\c.txt	
+splitfile	a\\b\\c.txt	a\\b\\c.txt
+isabs	a\\b\\c.txt	false
+vol	a\\b\\c.txt	
+islocal	a\\b\\c.txt	true
+toslash	a\\b\\c.txt	a\\b\\c.txt
+fromslash	a\\b\\c.txt	a\\b\\c.txt
+clean	a/b\\..\\c	a/b\\..\\c
+base	a/b\\..\\c	b\\..\\c
+dir	a/b\\..\\c	a
+ext	a/b\\..\\c	.\\c
+splitdir	a/b\\..\\c	a/
+splitfile	a/b\\..\\c	b\\..\\c
+isabs	a/b\\..\\c	false
+vol	a/b\\..\\c	
+islocal	a/b\\..\\c	true
+toslash	a/b\\..\\c	a/b\\..\\c
+fromslash	a/b\\..\\c	a/b\\..\\c
+clean	C:	C:
+base	C:	C:
+dir	C:	.
+ext	C:	
+splitdir	C:	
+splitfile	C:	C:
+isabs	C:	false
+vol	C:	
+islocal	C:	true
+toslash	C:	C:
+fromslash	C:	C:
+clean	C:a	C:a
+base	C:a	C:a
+dir	C:a	.
+ext	C:a	
+splitdir	C:a	
+splitfile	C:a	C:a
+isabs	C:a	false
+vol	C:a	
+islocal	C:a	true
+toslash	C:a	C:a
+fromslash	C:a	C:a
+clean	C:\\	C:\\
+base	C:\\	C:\\
+dir	C:\\	.
+ext	C:\\	
+splitdir	C:\\	
+splitfile	C:\\	C:\\
+isabs	C:\\	false
+vol	C:\\	
+islocal	C:\\	true
+toslash	C:\\	C:\\
+fromslash	C:\\	C:\\
+clean	C:/	C:
+base	C:/	C:
+dir	C:/	C:
+ext	C:/	
+splitdir	C:/	C:/
+splitfile	C:/	
+isabs	C:/	false
+vol	C:/	
+islocal	C:/	true
+toslash	C:/	C:/
+fromslash	C:/	C:/
+clean	C:\\a	C:\\a
+base	C:\\a	C:\\a
+dir	C:\\a	.
+ext	C:\\a	
+splitdir	C:\\a	
+splitfile	C:\\a	C:\\a
+isabs	C:\\a	false
+vol	C:\\a	
+islocal	C:\\a	true
+toslash	C:\\a	C:\\a
+fromslash	C:\\a	C:\\a
+clean	C:/a/b	C:/a/b
+base	C:/a/b	b
+dir	C:/a/b	C:/a
+ext	C:/a/b	
+splitdir	C:/a/b	C:/a/
+splitfile	C:/a/b	b
+isabs	C:/a/b	false
+vol	C:/a/b	
+islocal	C:/a/b	true
+toslash	C:/a/b	C:/a/b
+fromslash	C:/a/b	C:/a/b
+clean	c:\\a\\..\\b	c:\\a\\..\\b
+base	c:\\a\\..\\b	c:\\a\\..\\b
+dir	c:\\a\\..\\b	.
+ext	c:\\a\\..\\b	.\\b
+splitdir	c:\\a\\..\\b	
+splitfile	c:\\a\\..\\b	c:\\a\\..\\b
+isabs	c:\\a\\..\\b	false
+vol	c:\\a\\..\\b	
+islocal	c:\\a\\..\\b	true
+toslash	c:\\a\\..\\b	c:\\a\\..\\b
+fromslash	c:\\a\\..\\b	c:\\a\\..\\b
+clean	C:..	C:..
+base	C:..	C:..
+dir	C:..	.
+ext	C:..	.
+splitdir	C:..	
+splitfile	C:..	C:..
+isabs	C:..	false
+vol	C:..	
+islocal	C:..	true
+toslash	C:..	C:..
+fromslash	C:..	C:..
+clean	C:.\\a	C:.\\a
+base	C:.\\a	C:.\\a
+dir	C:.\\a	.
+ext	C:.\\a	.\\a
+splitdir	C:.\\a	
+splitfile	C:.\\a	C:.\\a
+isabs	C:.\\a	false
+vol	C:.\\a	
+islocal	C:.\\a	true
+toslash	C:.\\a	C:.\\a
+fromslash	C:.\\a	C:.\\a
+clean	C:\\..	C:\\..
+base	C:\\..	C:\\..
+dir	C:\\..	.
+ext	C:\\..	.
+splitdir	C:\\..	
+splitfile	C:\\..	C:\\..
+isabs	C:\\..	false
+vol	C:\\..	
+islocal	C:\\..	true
+toslash	C:\\..	C:\\..
+fromslash	C:\\..	C:\\..
+clean	C:a\\..\\..\\b	C:a\\..\\..\\b
+base	C:a\\..\\..\\b	C:a\\..\\..\\b
+dir	C:a\\..\\..\\b	.
+ext	C:a\\..\\..\\b	.\\b
+splitdir	C:a\\..\\..\\b	
+splitfile	C:a\\..\\..\\b	C:a\\..\\..\\b
+isabs	C:a\\..\\..\\b	false
+vol	C:a\\..\\..\\b	
+islocal	C:a\\..\\..\\b	true
+toslash	C:a\\..\\..\\b	C:a\\..\\..\\b
+fromslash	C:a\\..\\..\\b	C:a\\..\\..\\b
+clean	a:b	a:b
+base	a:b	a:b
+dir	a:b	.
+ext	a:b	
+splitdir	a:b	
+splitfile	a:b	a:b
+isabs	a:b	false
+vol	a:b	
+islocal	a:b	true
+toslash	a:b	a:b
+fromslash	a:b	a:b
+clean	a/..:b/c	a/..:b/c
+base	a/..:b/c	c
+dir	a/..:b/c	a/..:b
+ext	a/..:b/c	
+splitdir	a/..:b/c	a/..:b/
+splitfile	a/..:b/c	c
+isabs	a/..:b/c	false
+vol	a/..:b/c	
+islocal	a/..:b/c	true
+toslash	a/..:b/c	a/..:b/c
+fromslash	a/..:b/c	a/..:b/c
+clean	\\\\host\\share	\\\\host\\share
+base	\\\\host\\share	\\\\host\\share
+dir	\\\\host\\share	.
+ext	\\\\host\\share	
+splitdir	\\\\host\\share	
+splitfile	\\\\host\\share	\\\\host\\share
+isabs	\\\\host\\share	false
+vol	\\\\host\\share	
+islocal	\\\\host\\share	true
+toslash	\\\\host\\share	\\\\host\\share
+fromslash	\\\\host\\share	\\\\host\\share
+clean	\\\\host\\share\\	\\\\host\\share\\
+base	\\\\host\\share\\	\\\\host\\share\\
+dir	\\\\host\\share\\	.
+ext	\\\\host\\share\\	
+splitdir	\\\\host\\share\\	
+splitfile	\\\\host\\share\\	\\\\host\\share\\
+isabs	\\\\host\\share\\	false
+vol	\\\\host\\share\\	
+islocal	\\\\host\\share\\	true
+toslash	\\\\host\\share\\	\\\\host\\share\\
+fromslash	\\\\host\\share\\	\\\\host\\share\\
+clean	\\\\host\\share\\a\\b	\\\\host\\share\\a\\b
+base	\\\\host\\share\\a\\b	\\\\host\\share\\a\\b
+dir	\\\\host\\share\\a\\b	.
+ext	\\\\host\\share\\a\\b	
+splitdir	\\\\host\\share\\a\\b	
+splitfile	\\\\host\\share\\a\\b	\\\\host\\share\\a\\b
+isabs	\\\\host\\share\\a\\b	false
+vol	\\\\host\\share\\a\\b	
+islocal	\\\\host\\share\\a\\b	true
+toslash	\\\\host\\share\\a\\b	\\\\host\\share\\a\\b
+fromslash	\\\\host\\share\\a\\b	\\\\host\\share\\a\\b
+clean	//host/share/a/../b	/host/share/b
+base	//host/share/a/../b	b
+dir	//host/share/a/../b	/host/share
+ext	//host/share/a/../b	
+splitdir	//host/share/a/../b	//host/share/a/../
+splitfile	//host/share/a/../b	b
+isabs	//host/share/a/../b	true
+vol	//host/share/a/../b	
+islocal	//host/share/a/../b	false
+toslash	//host/share/a/../b	//host/share/a/../b
+fromslash	//host/share/a/../b	//host/share/a/../b
+clean	\\\\host	\\\\host
+base	\\\\host	\\\\host
+dir	\\\\host	.
+ext	\\\\host	
+splitdir	\\\\host	
+splitfile	\\\\host	\\\\host
+isabs	\\\\host	false
+vol	\\\\host	
+islocal	\\\\host	true
+toslash	\\\\host	\\\\host
+fromslash	\\\\host	\\\\host
+clean	\\\\	\\\\
+base	\\\\	\\\\
+dir	\\\\	.
+ext	\\\\	
+splitdir	\\\\	
+splitfile	\\\\	\\\\
+isabs	\\\\	false
+vol	\\\\	
+islocal	\\\\	true
+toslash	\\\\	\\\\
+fromslash	\\\\	\\\\
+clean	\\\\\\a	\\\\\\a
+base	\\\\\\a	\\\\\\a
+dir	\\\\\\a	.
+ext	\\\\\\a	
+splitdir	\\\\\\a	
+splitfile	\\\\\\a	\\\\\\a
+isabs	\\\\\\a	false
+vol	\\\\\\a	
+islocal	\\\\\\a	true
+toslash	\\\\\\a	\\\\\\a
+fromslash	\\\\\\a	\\\\\\a
+clean	\\\\?\\C:\\a\\b	\\\\?\\C:\\a\\b
+base	\\\\?\\C:\\a\\b	\\\\?\\C:\\a\\b
+dir	\\\\?\\C:\\a\\b	.
+ext	\\\\?\\C:\\a\\b	
+splitdir	\\\\?\\C:\\a\\b	
+splitfile	\\\\?\\C:\\a\\b	\\\\?\\C:\\a\\b
+isabs	\\\\?\\C:\\a\\b	false
+vol	\\\\?\\C:\\a\\b	
+islocal	\\\\?\\C:\\a\\b	true
+toslash	\\\\?\\C:\\a\\b	\\\\?\\C:\\a\\b
+fromslash	\\\\?\\C:\\a\\b	\\\\?\\C:\\a\\b
+clean	\\\\?\\C:\\	\\\\?\\C:\\
+base	\\\\?\\C:\\	\\\\?\\C:\\
+dir	\\\\?\\C:\\	.
+ext	\\\\?\\C:\\	
+splitdir	\\\\?\\C:\\	
+splitfile	\\\\?\\C:\\	\\\\?\\C:\\
+isabs	\\\\?\\C:\\	false
+vol	\\\\?\\C:\\	
+islocal	\\\\?\\C:\\	true
+toslash	\\\\?\\C:\\	\\\\?\\C:\\
+fromslash	\\\\?\\C:\\	\\\\?\\C:\\
+clean	\\\\?\\UNC\\host\\share\\x	\\\\?\\UNC\\host\\share\\x
+base	\\\\?\\UNC\\host\\share\\x	\\\\?\\UNC\\host\\share\\x
+dir	\\\\?\\UNC\\host\\share\\x	.
+ext	\\\\?\\UNC\\host\\share\\x	
+splitdir	\\\\?\\UNC\\host\\share\\x	
+splitfile	\\\\?\\UNC\\host\\share\\x	\\\\?\\UNC\\host\\share\\x
+isabs	\\\\?\\UNC\\host\\share\\x	false
+vol	\\\\?\\UNC\\host\\share\\x	
+islocal	\\\\?\\UNC\\host\\share\\x	true
+toslash	\\\\?\\UNC\\host\\share\\x	\\\\?\\UNC\\host\\share\\x
+fromslash	\\\\?\\UNC\\host\\share\\x	\\\\?\\UNC\\host\\share\\x
+clean	\\\\.\\COM1	\\\\.\\COM1
+base	\\\\.\\COM1	\\\\.\\COM1
+dir	\\\\.\\COM1	.
+ext	\\\\.\\COM1	.\\COM1
+splitdir	\\\\.\\COM1	
+splitfile	\\\\.\\COM1	\\\\.\\COM1
+isabs	\\\\.\\COM1	false
+vol	\\\\.\\COM1	
+islocal	\\\\.\\COM1	true
+toslash	\\\\.\\COM1	\\\\.\\COM1
+fromslash	\\\\.\\COM1	\\\\.\\COM1
+clean	\\??\\C:\\x	\\??\\C:\\x
+base	\\??\\C:\\x	\\??\\C:\\x
+dir	\\??\\C:\\x	.
+ext	\\??\\C:\\x	
+splitdir	\\??\\C:\\x	
+splitfile	\\??\\C:\\x	\\??\\C:\\x
+isabs	\\??\\C:\\x	false
+vol	\\??\\C:\\x	
+islocal	\\??\\C:\\x	true
+toslash	\\??\\C:\\x	\\??\\C:\\x
+fromslash	\\??\\C:\\x	\\??\\C:\\x
+clean	\\a\\..\\??\\c:\\x	\\a\\..\\??\\c:\\x
+base	\\a\\..\\??\\c:\\x	\\a\\..\\??\\c:\\x
+dir	\\a\\..\\??\\c:\\x	.
+ext	\\a\\..\\??\\c:\\x	.\\??\\c:\\x
+splitdir	\\a\\..\\??\\c:\\x	
+splitfile	\\a\\..\\??\\c:\\x	\\a\\..\\??\\c:\\x
+isabs	\\a\\..\\??\\c:\\x	false
+vol	\\a\\..\\??\\c:\\x	
+islocal	\\a\\..\\??\\c:\\x	true
+toslash	\\a\\..\\??\\c:\\x	\\a\\..\\??\\c:\\x
+fromslash	\\a\\..\\??\\c:\\x	\\a\\..\\??\\c:\\x
+clean	CON	CON
+base	CON	CON
+dir	CON	.
+ext	CON	
+splitdir	CON	
+splitfile	CON	CON
+isabs	CON	false
+vol	CON	
+islocal	CON	true
+toslash	CON	CON
+fromslash	CON	CON
+clean	con.txt	con.txt
+base	con.txt	con.txt
+dir	con.txt	.
+ext	con.txt	.txt
+splitdir	con.txt	
+splitfile	con.txt	con.txt
+isabs	con.txt	false
+vol	con.txt	
+islocal	con.txt	true
+toslash	con.txt	con.txt
+fromslash	con.txt	con.txt
+clean	NUL	NUL
+base	NUL	NUL
+dir	NUL	.
+ext	NUL	
+splitdir	NUL	
+splitfile	NUL	NUL
+isabs	NUL	false
+vol	NUL	
+islocal	NUL	true
+toslash	NUL	NUL
+fromslash	NUL	NUL
+clean	nul 	nul 
+base	nul 	nul 
+dir	nul 	.
+ext	nul 	
+splitdir	nul 	
+splitfile	nul 	nul 
+isabs	nul 	false
+vol	nul 	
+islocal	nul 	true
+toslash	nul 	nul 
+fromslash	nul 	nul 
+clean	COM1	COM1
+base	COM1	COM1
+dir	COM1	.
+ext	COM1	
+splitdir	COM1	
+splitfile	COM1	COM1
+isabs	COM1	false
+vol	COM1	
+islocal	COM1	true
+toslash	COM1	COM1
+fromslash	COM1	COM1
+clean	LPT9	LPT9
+base	LPT9	LPT9
+dir	LPT9	.
+ext	LPT9	
+splitdir	LPT9	
+splitfile	LPT9	LPT9
+isabs	LPT9	false
+vol	LPT9	
+islocal	LPT9	true
+toslash	LPT9	LPT9
+fromslash	LPT9	LPT9
+clean	com0	com0
+base	com0	com0
+dir	com0	.
+ext	com0	
+splitdir	com0	
+splitfile	com0	com0
+isabs	com0	false
+vol	com0	
+islocal	com0	true
+toslash	com0	com0
+fromslash	com0	com0
+clean	aux\\x	aux\\x
+base	aux\\x	aux\\x
+dir	aux\\x	.
+ext	aux\\x	
+splitdir	aux\\x	
+splitfile	aux\\x	aux\\x
+isabs	aux\\x	false
+vol	aux\\x	
+islocal	aux\\x	true
+toslash	aux\\x	aux\\x
+fromslash	aux\\x	aux\\x
+clean	a\\con	a\\con
+base	a\\con	a\\con
+dir	a\\con	.
+ext	a\\con	
+splitdir	a\\con	
+splitfile	a\\con	a\\con
+isabs	a\\con	false
+vol	a\\con	
+islocal	a\\con	true
+toslash	a\\con	a\\con
+fromslash	a\\con	a\\con
+clean	x\\PRN.	x\\PRN.
+base	x\\PRN.	x\\PRN.
+dir	x\\PRN.	.
+ext	x\\PRN.	.
+splitdir	x\\PRN.	
+splitfile	x\\PRN.	x\\PRN.
+isabs	x\\PRN.	false
+vol	x\\PRN.	
+islocal	x\\PRN.	true
+toslash	x\\PRN.	x\\PRN.
+fromslash	x\\PRN.	x\\PRN.
+clean	CONIN$	CONIN$
+base	CONIN$	CONIN$
+dir	CONIN$	.
+ext	CONIN$	
+splitdir	CONIN$	
+splitfile	CONIN$	CONIN$
+isabs	CONIN$	false
+vol	CONIN$	
+islocal	CONIN$	true
+toslash	CONIN$	CONIN$
+fromslash	CONIN$	CONIN$
+clean	a:b\\c	a:b\\c
+base	a:b\\c	a:b\\c
+dir	a:b\\c	.
+ext	a:b\\c	
+splitdir	a:b\\c	
+splitfile	a:b\\c	a:b\\c
+isabs	a:b\\c	false
+vol	a:b\\c	
+islocal	a:b\\c	true
+toslash	a:b\\c	a:b\\c
+fromslash	a:b\\c	a:b\\c
+join	0	
+join	1		
+join	1	a	a
+join	2	a	b	a/b
+join	2	a		a
+join	2		a	a
+join	2			
+join	2	/	a	/a
+join	2	a	/b	a/b
+join	2	a/	b	a/b
+join	2	a	../b	b
+join	3	a	b	c	a/b/c
+join	3	a	..	..	..
+join	3	/a	..	..	/
+join	4			a	b	a/b
+join	3	a		b	a/b
+join	2	C:	f	C:/f
+join	2	C:	\\f	C:/\\f
+join	2	C:\\	f	C:\\/f
+join	3	\\\\	host	share	\\\\/host/share
+join	3	\\	??	x	\\/??/x
+join	2	\\\\host\\share	a	\\\\host\\share/a
+join	2	a\\	\\b	a\\/\\b
+join	2	a	b:c	a/b:c
+join	2	a:	b	a:/b
+join	3	/	/	a	/a
+join	2	//	a	/a
+join	2	.	a	a
+join	2	a	.	a
+join	2	..	a	../a
+rel	a	a	.
+rel	a/b	a/b/c	c
+rel	a/b/c	a/b	..
+rel	a	b	../b
+rel	a/b	c/d	../../c/d
+rel	/a	/b	../b
+rel	/a/b	/a/c/d	../c/d
+rel	/	/a	a
+rel	/a	/	..
+rel	a	/b	ERR
+rel	/a	b	ERR
+rel	..	a	ERR
+rel	a	..	../..
+rel	../a	../b	../b
+rel	a/../b	b/c	c
+rel	.	a/b	a/b
+rel	a/b	.	../..
+rel		a	a
+rel	a		..
+rel	C:\\a	C:\\b	../C:\\b
+rel	C:\\a	D:\\a	../D:\\a
+rel	c:\\A\\b	C:\\a\\B\\c	../C:\\a\\B\\c
+rel	C:a	C:b	../C:b
+rel	C:\\	C:\\x\\y	../C:\\x\\y
+rel	\\\\h\\s\\a	\\\\h\\s\\b	../\\\\h\\s\\b
+rel	\\\\h\\s	\\\\h\\s\\a	../\\\\h\\s\\a
+rel	\\\\h\\s\\a	\\\\h2\\s\\a	../\\\\h2\\s\\a
+rel	/a/b/c	/a/d	../../d
+rel	a/b/../c	a/c/d	d
+rel	a//b	a/b//c	c
+splitlist		0|
+splitlist	a	1|a
+splitlist	a:b	2|a|b
+splitlist	a:b:c	3|a|b|c
+splitlist	::	3|||
+splitlist	:	2||
+splitlist	a:	2|a|
+splitlist	:a	2||a
+splitlist	C:\\a;D:\\b	3|C|\\a;D|\\b
+splitlist	"C:\\a;b";D:\\c	3|"C|\\a;b";D|\\c
+splitlist	a;b;c	1|a;b;c
+splitlist	;	1|;
+splitlist	"a";"b"	1|"a";"b"
+splitlist	a;"b	1|a;"b
+splitlist	/usr/bin:/bin	2|/usr/bin|/bin
+match	abc	abc	true
+match	*	abc	true
+match	*c	abc	true
+match	a*	a	true
+match	a*	abc	true
+match	a*	ab/c	false
+match	a*/b	abc/b	true
+match	a*/b	a/c/b	false
+match	a*b*c*d*e*/f	axbxcxdxe/f	true
+match	a*b*c*d*e*/f	axbxcxdxexxx/f	true
+match	a*b*c*d*e*/f	axbxcxdxe/xxx/f	false
+match	a*b?c*x	abxbbxdbxebxczzx	true
+match	a*b?c*x	abxbbxdbxebxczzy	false
+match	ab[c]	abc	true
+match	ab[b-d]	abc	true
+match	ab[e-g]	abc	false
+match	ab[^c]	abc	false
+match	ab[^b-d]	abc	false
+match	ab[^e-g]	abc	true
+match	a\\*b	a*b	true
+match	a\\*b	ab	false
+match	a?b	a☺b	true
+match	a[^a]b	a☺b	true
+match	a???b	a☺b	false
+match	a[^a][^a][^a]b	a☺b	false
+match	[a-ζ]*	α	true
+match	*[a-ζ]	A	false
+match	a?b	a/b	false
+match	a*b	a/b	false
+match	[\\]a]	]	true
+match	[\\-]	-	true
+match	[x\\-]	x	true
+match	[x\\-]	-	true
+match	[x\\-]	z	false
+match	[\\-x]	x	true
+match	[\\-x]	-	true
+match	[\\-x]	a	false
+match	[]a]	]	ERR
+match	[-]	-	ERR
+match	[x-]	x	ERR
+match	[-x]	x	ERR
+match	\\	a	ERR
+match	[a-b-c]	a	ERR
+match	[	a	ERR
+match	[^	a	ERR
+match	[^bc	a	ERR
+match	a[	a	ERR
+match	a[	ab	ERR
+match	a[	x	ERR
+match	a/b[	x	ERR
+match	*x	xxx	true
+match			true
+match		a	false
+match	*		true
+match	a\\b	a\\b	false
+match	a\\b	ab	true
+match	*.txt	x.txt	true
+match	*.txt	dir/x.txt	false
+match	[a-c]x	bx	true
+match	\\a	a	true
+match	\\\\	\\	true
+match	[\\a]	a	true
+match	a[\\	a	ERR
+match	[a-	a	ERR
+match	[a-]	a	ERR

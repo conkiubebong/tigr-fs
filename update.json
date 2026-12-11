@@ -1,10 +1,17 @@
 {
-  "name": "tigr-fs",
-  "description": "Portable file system for Tigr on Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temp files, symlinks, paths.",
-  "latest": "",
-  "versions": {},
-  "imports": [
-    "tigrfs"
-  ],
-  "verified_targets": []
+    "name":  "tigr-fs",
+    "description":  "Portable file system for Tigr on Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temp files, symlinks, paths.",
+    "latest":  "",
+    "versions":  {
+
+                 },
+    "imports":  [
+                    "tigrfs",
+                    "tigrfs_windows",
+                    "tigrfs_linux"
+                ],
+    "verified_targets":  [
+                             "windows-x64",
+                             "linux-x64"
+                         ]
 }

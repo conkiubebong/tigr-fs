@@ -1,0 +1,104 @@
+﻿"""Sans-IO directory walker. The adapter lists directories; this class decides the order.
+
+Use:  w = Walker(root, root_kind, max_depth, contents_first)
+      while True:
+          d = w.next_dir()            # next directory to list, "" when finished
+          if d == "": break
+          w.add_listing(d, entries)   # list[DirEntry] (sorted by the adapter), or w.fail(d, text)
+      results = w.results             # list[WalkEntry]
+Order: depth first, names sorted, a directory before its children (or after them with
+`contents_first`, which is what remove_tree and copy-back-to-front code needs).
+"""
+
+from tigrfs.types import WalkEntry, DirEntry, FILE_DIR
+
+
+class Walker:
+    root: str
+    max_depth: int
+    contents_first: bool
+    sep: str
+    results: list[WalkEntry]
+    _stack_paths: list[str]
+    _stack_depths: list[int]
+    _index: dict[str, int]
+    _pending: dict[str, int]
+    _children: dict[str, list[int]]
+
+    def __init__(self, root: str, root_kind: int, max_depth: int, contents_first: bool, sep: str) -> None:
+        self.root = root
+        self.max_depth = max_depth
+        self.contents_first = contents_first
+        self.sep = sep
+        self.results = []
+        self._stack_paths = []
+        self._stack_depths = []
+        self._index = {}
+        self._pending = {}
+        self._children = {}
+        top: WalkEntry = WalkEntry(root, root, 0, root_kind)
+        self.results.append(top)
+        if root_kind == FILE_DIR and (max_depth < 0 or max_depth > 0):
+            self._stack_paths.append(root)
+            self._stack_depths.append(0)
+        self._index[root] = 0
+
+    def next_dir(self) -> str:
+        """The next directory whose listing is needed, or "" when the walk is complete."""
+        if len(self._stack_paths) == 0:
+            return ""
+        return self._stack_paths[len(self._stack_paths) - 1]
+
+    def _join(self, dirpath: str, name: str) -> str:
+        if dirpath.endswith(self.sep) or dirpath.endswith("/"):
+            return dirpath + name
+        return dirpath + self.sep + name
+
+    def add_listing(self, dirpath: str, entries: list[DirEntry]) -> None:
+        """Record the (sorted) entries of `dirpath`, queue its sub-directories."""
+        depth: int = self._stack_depths.pop()
+        self._stack_paths.pop()
+        subdirs: list[WalkEntry] = []
+        base_index: int = len(self.results)
+        for e in entries:
+            child: WalkEntry = WalkEntry(self._join(dirpath, e.name), e.name, depth + 1, e.kind)
+            self.results.append(child)
+            if e.kind == FILE_DIR and (self.max_depth < 0 or depth + 1 < self.max_depth):
+                subdirs.append(child)
+        # Depth first: children of the first sub-directory must appear before its siblings.
+        # We keep the flat results list in "directory then listing" order and reorder at the end.
+        self._children[dirpath] = []
+        for i in range(base_index, len(self.results)):
+            self._children[dirpath].append(i)
+        k: int = len(subdirs) - 1
+        while k >= 0:
+            self._stack_paths.append(subdirs[k].path)
+            self._stack_depths.append(depth + 1)
+            k -= 1
+
+    def fail(self, dirpath: str, text: str) -> None:
+        """The listing of `dirpath` failed: mark it and move on."""
+        self._stack_depths.pop()
+        self._stack_paths.pop()
+        self._children[dirpath] = []
+        i: int = 0
+        while i < len(self.results):
+            if self.results[i].path == dirpath and self.results[i].kind == FILE_DIR:
+                self.results[i].error = text
+            i += 1
+
+    def ordered(self) -> list[WalkEntry]:
+        """The entries in walk order (parents before children, or after them with `contents_first`)."""
+        out: list[WalkEntry] = []
+        self._emit(0, out)
+        return out
+
+    def _emit(self, idx: int, out: list[WalkEntry]) -> None:
+        entry: WalkEntry = self.results[idx]
+        if not self.contents_first:
+            out.append(entry)
+        if entry.path in self._children:
+            for c in self._children[entry.path]:
+                self._emit(c, out)
+        if self.contents_first:
+            out.append(entry)

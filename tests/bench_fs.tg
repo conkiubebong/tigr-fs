@@ -1,0 +1,54 @@
+﻿"""tigrfs throughput. Rewritten like test_fs.tg (tigrfs_ADAPTER). Prints MB/s and files/s."""
+
+import tigrfs_ADAPTER as F
+from tigrfs.types import *
+
+
+def pattern(n: int) -> list[int]:
+    out: list[int] = []
+    for i in range(n):
+        out.append((i * 7 + 3) % 256)
+    return out
+
+
+def report(label: str, millis: int, units: int, what: str) -> None:
+    if millis <= 0:
+        millis = 1
+    print(label + ":", millis, "ms,", units * 1000 // millis, what + "/s")
+
+
+def main() -> int:
+    root: str = F.make_temp_dir("", "tigrfs-bench-")
+    data: list[int] = pattern(8 * 1048576)
+    p: str = F.path_join(root, "big.bin")
+    t0: int = F.monotonic_millis()
+    F.write_file(p, data)
+    t1: int = F.monotonic_millis()
+    report("write_file 8 MiB", t1 - t0, 8, "MiB")
+    back: list[int] = F.read_file(p)
+    t2: int = F.monotonic_millis()
+    report("read_file 8 MiB", t2 - t1, 8, "MiB")
+    r: list[int] = F.read_range(p, 1000, 1048576)
+    t3: int = F.monotonic_millis()
+    report("read_range 1 MiB", t3 - t2, 1, "MiB")
+    small: list[int] = pattern(4096)
+    for i in range(200):
+        F.write_atomic(F.path_join(root, "atomic.bin"), small)
+    t4: int = F.monotonic_millis()
+    report("write_atomic 4 KiB x200", t4 - t3, 200, "files")
+    d: str = F.path_join(root, "tree")
+    F.create_dir_all(d)
+    for i in range(500):
+        F.write_file(F.path_join(d, "f" + str(i) + ".txt"), small[0:100])
+    t5: int = F.monotonic_millis()
+    report("create 500 small files", t5 - t4, 500, "files")
+    n: int = len(F.walk(d))
+    t6: int = F.monotonic_millis()
+    report("walk 500 files", t6 - t5, n, "entries")
+    F.remove_all(root)
+    t7: int = F.monotonic_millis()
+    report("remove_all (500 files + 8 MiB)", t7 - t6, 502, "entries")
+    return 0
+
+
+main()

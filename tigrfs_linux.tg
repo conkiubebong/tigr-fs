@@ -1,0 +1,1069 @@
+"""tigrfs for Linux: the file system API of this module over libc (glibc 2.28 or newer).
+
+Import this file in a program built with `daomai build --target linux-x64` (import
+`tigrfs_windows` for Windows: the two have the same functions). It declares its own thin
+libc externs and does not depend on any other module. Buffers come from libc `calloc`
+because the Linux build of compiler 0.2.4 has no `mem.alloc`.
+
+Every failing call raises `FsError` (op, path, code = errno, kind, text = strerror);
+lookups such as `exists` never raise. Paths are `str` (UTF-8 on the wire); data is
+`list[int]` of byte values 0..255.
+"""
+
+import mem
+from tigrfs.types import *
+from tigrfs.walk import Walker
+import tigrfs.path as P
+
+
+@extern("C", dll="libc.so.6")
+def statx(dirfd: i32, path: int, flags: i32, mask: u32, buf: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def open64(path: int, flags: i32, mode: u32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def __close(fd: i32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def __read(fd: i32, buf: int, count: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def __write(fd: i32, buf: int, count: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def pread64(fd: i32, buf: int, count: int, offset: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def pwrite64(fd: i32, buf: int, count: int, offset: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def ftruncate64(fd: i32, length: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def fsync(fd: i32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def fchmod(fd: i32, mode: u32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def chmod(path: int, mode: u32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def mkdir(path: int, mode: u32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def rmdir(path: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def unlink(path: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def rename(source: int, target: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def symlink(target: int, link: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def link(existing: int, new_path: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def readlink(path: int, buf: int, size: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def realpath(path: int, resolved: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def opendir(path: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def readdir(dir: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def closedir(dir: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def getcwd(buf: int, size: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def chdir(path: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def getenv(name: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def getpid() -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def clock_gettime(clock: i32, ts: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def utimensat(dirfd: i32, path: int, times: int, flags: i32) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def statvfs(path: int, buf: int) -> i32:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def strerror(code: i32) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def __errno_location() -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def calloc(count: int, size: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6")
+def free(p: int) -> None:
+    pass
+
+
+IS_WINDOWS: bool = False
+SEP: str = "/"
+
+_AT_FDCWD: int = -100
+_AT_SYMLINK_NOFOLLOW: int = 256
+_O_WRONLY: int = 1
+_O_RDWR: int = 2
+_O_CREAT: int = 64
+_O_EXCL: int = 128
+_O_TRUNC: int = 512
+_O_APPEND: int = 1024
+_O_DIRECTORY: int = 65536
+_O_NOFOLLOW: int = 131072
+_O_CLOEXEC: int = 524288
+_CHUNK: int = 1048576
+
+
+# ------------------------------------------------------------------ C string helpers
+
+def _errno() -> int:
+    return mem.read_i32(__errno_location())
+
+
+def _cstr(text: str) -> int:
+    """A NUL terminated UTF-8 copy of `text` in a calloc block (release with `free`)."""
+    raw: list[u8] = text.encode_utf8z()
+    blk: int = calloc(len(raw) + 1, 1)
+    for i in range(len(raw)):
+        mem.write_u8(blk + i, int(raw[i]))
+    return blk
+
+
+def _from_c(addr: int, limit: int) -> str:
+    """The UTF-8 text at a C string address (up to `limit` bytes)."""
+    raw: list[u8] = []
+    i: int = 0
+    while i < limit:
+        b: int = mem.read_u8(addr + i)
+        if b == 0:
+            break
+        raw.append(u8(b))
+        i += 1
+    return raw.decode_utf8()
+
+
+def _err_code(op: str, path: str, code: int) -> FsError:
+    msg: str = _from_c(strerror(i32(code)), 256)
+    return FsError(op, path, code, kind_of_errno(code), msg)
+
+
+def _fail(op: str, path: str) -> FsError:
+    """The FsError for the errno of the failed call (read before anything else runs)."""
+    return _err_code(op, path, _errno())
+
+
+def _u64(addr: int) -> int:
+    return mem.read_u32(addr + 4) * 4294967296 + mem.read_u32(addr)
+
+
+# -------------------------------------------------------------------------- paths
+
+def path_join(a: str, b: str) -> str:
+    """Join two path parts with Go's filepath.Join rules (Unix)."""
+    return P.join(a, b, False)
+
+
+def path_clean(p: str) -> str:
+    return P.clean(p, False)
+
+
+def path_base(p: str) -> str:
+    return P.base(p, False)
+
+
+def path_dir(p: str) -> str:
+    return P.dir(p, False)
+
+
+def path_ext(p: str) -> str:
+    return P.ext(p, False)
+
+
+def current_dir() -> str:
+    """The working directory."""
+    buf: int = calloc(4097, 1)
+    r: int = getcwd(buf, 4096)
+    if r == 0:
+        e: int = _errno()
+        free(buf)
+        raise _err_code("getcwd", "", e)
+    s: str = _from_c(buf, 4096)
+    free(buf)
+    return s
+
+
+def set_current_dir(path: str) -> None:
+    """chdir."""
+    c: int = _cstr(path)
+    rc: int = int(chdir(c))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        raise _err_code("chdir", path, e)
+
+
+def absolute(path: str) -> str:
+    """The absolute, cleaned form of `path` (lexical; the file need not exist)."""
+    if path == "":
+        return current_dir()
+    if P.is_abs(path, False):
+        return P.clean(path, False)
+    return P.join(current_dir(), path, False)
+
+
+def temp_dir() -> str:
+    """The temporary directory: $TMPDIR if set, else /tmp."""
+    name: int = _cstr("TMPDIR")
+    v: int = getenv(name)
+    free(name)
+    if v != 0:
+        s: str = _from_c(v, 4096)
+        if s != "":
+            return s
+    return "/tmp"
+
+
+# -------------------------------------------------------------------------- stat
+
+def _kind_of_mode(mode: int) -> int:
+    t: int = mode & 61440
+    if t == 32768:
+        return FILE_REGULAR
+    if t == 16384:
+        return FILE_DIR
+    if t == 40960:
+        return FILE_SYMLINK
+    return FILE_OTHER
+
+
+def _stat(path: str, follow: bool, op: str) -> FileInfo:
+    c: int = _cstr(path)
+    buf: int = calloc(256, 1)
+    flags: int = 0
+    if not follow:
+        flags = _AT_SYMLINK_NOFOLLOW
+    rc: int = int(statx(i32(_AT_FDCWD), c, i32(flags), u32(2047), buf))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        free(buf)
+        raise _err_code(op, path, e)
+    info: FileInfo = FileInfo()
+    info.path = path
+    info.name = P.base(path, False)
+    mode: int = mem.read_u16(buf + 28)
+    info.kind = _kind_of_mode(mode)
+    info.mode = mode & 4095
+    info.nlink = mem.read_u32(buf + 16)
+    info.inode = _u64(buf + 32)
+    info.size = _u64(buf + 40)
+    info.mtime_sec = _u64(buf + 112)
+    info.mtime_nsec = mem.read_u32(buf + 120)
+    free(buf)
+    return info
+
+
+def stat(path: str) -> FileInfo:
+    """Information about a file, following symbolic links. Raises FsError (KIND_NOT_FOUND ...)."""
+    return _stat(path, True, "stat")
+
+
+def lstat(path: str) -> FileInfo:
+    """Like `stat` but a symbolic link is reported as itself."""
+    i: FileInfo = _stat(path, False, "lstat")
+    if i.kind == FILE_SYMLINK:
+        try:
+            i.link_target_is_dir = _stat(path, True, "stat").kind == FILE_DIR
+        except FsError:
+            i.link_target_is_dir = False
+    return i
+
+
+def exists(path: str) -> bool:
+    """True when `stat(path)` succeeds (a dangling symlink is False)."""
+    try:
+        _stat(path, True, "stat")
+        return True
+    except FsError:
+        return False
+
+
+def is_file(path: str) -> bool:
+    """True for an existing regular file."""
+    try:
+        return _stat(path, True, "stat").kind == FILE_REGULAR
+    except FsError:
+        return False
+
+
+def is_dir(path: str) -> bool:
+    """True for an existing directory (a symlink to one counts)."""
+    try:
+        return _stat(path, True, "stat").kind == FILE_DIR
+    except FsError:
+        return False
+
+
+def is_symlink(path: str) -> bool:
+    """True when the path itself is a symlink."""
+    try:
+        return _stat(path, False, "lstat").kind == FILE_SYMLINK
+    except FsError:
+        return False
+
+
+def is_dir_symlink(path: str) -> bool:
+    """True when `path` is a symlink that points at a directory."""
+    try:
+        i: FileInfo = lstat(path)
+        return i.kind == FILE_SYMLINK and i.link_target_is_dir
+    except FsError:
+        return False
+
+
+def file_size(path: str) -> int:
+    """Size in bytes (raises FsError)."""
+    return stat(path).size
+
+
+# --------------------------------------------------------------------- directories
+
+def create_dir_mode(path: str, mode: int) -> None:
+    """Create one directory with permission bits `mode` (before umask)."""
+    c: int = _cstr(path)
+    rc: int = int(mkdir(c, u32(mode)))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        raise _err_code("mkdir", path, e)
+
+
+def create_dir(path: str) -> None:
+    """Create one directory (0o777 before umask); raises FsError (KIND_EXISTS if it is there)."""
+    create_dir_mode(path, 511)
+
+
+def create_dir_all(path: str) -> None:
+    """Create a directory and its missing parents; succeeds when it already exists."""
+    if path == "":
+        return
+    if is_dir(path):
+        return
+    p: str = path
+    while len(p) > 1 and p[len(p) - 1] == "/":
+        p = p[0:len(p) - 1]
+    d: str = P.dir(p, False)
+    if d != p and d != "." and not is_dir(d):
+        create_dir_all(d)
+    c: int = _cstr(p)
+    rc: int = int(mkdir(c, u32(511)))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        if e == 17 and is_dir(p):
+            return
+        raise _err_code("mkdir", path, e)
+
+
+def _kind_of_dtype(t: int) -> int:
+    if t == 4:
+        return FILE_DIR
+    if t == 8:
+        return FILE_REGULAR
+    if t == 10:
+        return FILE_SYMLINK
+    return FILE_OTHER
+
+
+def read_dir(path: str) -> list[DirEntry]:
+    """Entries of a directory (not `.` or `..`), sorted by name, with their kinds."""
+    out: list[DirEntry] = []
+    c: int = _cstr(path)
+    d: int = opendir(c)
+    e: int = _errno()
+    free(c)
+    if d == 0:
+        raise _err_code("readdir", path, e)
+    while True:
+        ent: int = readdir(d)
+        if ent == 0:
+            break
+        name: str = _from_c(ent + 19, 256)
+        if name == "." or name == "..":
+            continue
+        t: int = mem.read_u8(ent + 18)
+        k: int = _kind_of_dtype(t)
+        if t == 0:
+            try:
+                k = _stat(P.join(path, name, False), False, "lstat").kind
+            except FsError:
+                k = FILE_OTHER
+        out.append(DirEntry(name, k))
+    closedir(d)
+    sort_entries(out)
+    return out
+
+
+def walk(root: str, max_depth: int = -1, follow_links: bool = False, contents_first: bool = False) -> list[WalkEntry]:
+    """Walk a tree: `root` first, then its entries, depth first in name order.
+
+    `max_depth` -1 is unlimited (0 gives only the root). `follow_links` descends into
+    directory symlinks (each real directory only once, so loops end). `contents_first`
+    lists children before their directory. A directory that cannot be read gives an entry
+    with `error` set and the walk goes on. Raises FsError when the root does not exist."""
+    info: FileInfo = lstat(root)
+    kind: int = info.kind
+    if kind == FILE_SYMLINK and follow_links:
+        kind = stat(root).kind
+    w: Walker = Walker(root, kind, max_depth, contents_first, "/")
+    seen: dict[str, bool] = {}
+    if kind == FILE_DIR and follow_links:
+        seen[real_path(root)] = True
+    while True:
+        d: str = w.next_dir()
+        if d == "":
+            break
+        try:
+            entries: list[DirEntry] = read_dir(d)
+            if follow_links:
+                for en in entries:
+                    if en.kind == FILE_SYMLINK:
+                        target: str = P.join(d, en.name, False)
+                        try:
+                            if stat(target).kind == FILE_DIR:
+                                rp: str = real_path(target)
+                                if rp in seen:
+                                    en.kind = FILE_SYMLINK
+                                else:
+                                    seen[rp] = True
+                                    en.kind = FILE_DIR
+                        except FsError:
+                            pass
+            w.add_listing(d, entries)
+        except FsError as ex:
+            w.fail(d, str(ex))
+    return w.ordered()
+
+
+# ------------------------------------------------------------------ remove and rename
+
+def _unlink(path: str) -> int:
+    c: int = _cstr(path)
+    rc: int = int(unlink(c))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        return e
+    return 0
+
+
+def _rmdir(path: str) -> int:
+    c: int = _cstr(path)
+    rc: int = int(rmdir(c))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        return e
+    return 0
+
+
+def remove_file(path: str) -> None:
+    """Delete a file or a symlink; raises FsError."""
+    code: int = _unlink(path)
+    if code != 0:
+        raise _err_code("remove", path, code)
+
+
+def remove_dir(path: str) -> None:
+    """Remove an empty directory; raises FsError."""
+    code: int = _rmdir(path)
+    if code != 0:
+        raise _err_code("rmdir", path, code)
+
+
+def remove(path: str) -> None:
+    """Remove a file or an empty directory (Go os.Remove); raises FsError."""
+    code: int = _unlink(path)
+    if code == 0:
+        return
+    code2: int = _rmdir(path)
+    if code2 == 0:
+        return
+    if code2 == 20:
+        raise _err_code("remove", path, code)
+    raise _err_code("remove", path, code2)
+
+
+def remove_all(path: str) -> None:
+    """Remove a file, or a directory with everything in it (symlinks are removed, never
+    followed). A missing path is not an error (Go os.RemoveAll)."""
+    try:
+        info: FileInfo = _stat(path, False, "lstat")
+        if info.kind != FILE_DIR:
+            remove_file(path)
+            return
+    except FsError as e:
+        if e.kind == KIND_NOT_FOUND:
+            return
+        raise e
+    entries: list[WalkEntry] = walk(path, -1, False, True)
+    for en in entries:
+        code: int = 0
+        if en.kind == FILE_DIR:
+            code = _rmdir(en.path)
+        else:
+            code = _unlink(en.path)
+        if code != 0 and code != 2:
+            raise _err_code("remove", en.path, code)
+
+
+def rename_path(source: str, target: str) -> None:
+    """Move or rename (atomic replace of a file; fails across file systems with
+    KIND_CROSS_DEVICE and onto a non-empty directory; use `move_path` for those)."""
+    a: int = _cstr(source)
+    b: int = _cstr(target)
+    rc: int = int(rename(a, b))
+    e: int = _errno()
+    free(a)
+    free(b)
+    if rc != 0:
+        raise _err_code("rename", source + " -> " + target, e)
+
+
+# --------------------------------------------------------------------- file contents
+
+def _open(path: str, flags: int, mode: int, op: str) -> int:
+    c: int = _cstr(path)
+    fd: int = int(open64(c, i32(flags | _O_CLOEXEC), u32(mode)))
+    e: int = _errno()
+    free(c)
+    if fd < 0:
+        raise _err_code(op, path, e)
+    return fd
+
+
+def _read_fd(fd: int, path: str, offset: int, count: int, out: list[int]) -> None:
+    """Append up to `count` bytes (count < 0: to the end) read at `offset`."""
+    block: int = calloc(_CHUNK, 1)
+    got: int = 0
+    pos: int = offset
+    while count < 0 or got < count:
+        want: int = _CHUNK
+        if count >= 0 and count - got < want:
+            want = count - got
+        n: int = pread64(i32(fd), block, want, pos)
+        if n < 0:
+            e: int = _errno()
+            if e == 4:
+                continue
+            free(block)
+            raise _err_code("read", path, e)
+        if n == 0:
+            break
+        for i in range(n):
+            out.append(mem.read_u8(block + i))
+        got += n
+        pos += n
+    free(block)
+
+
+def read_file(path: str) -> list[int]:
+    """The whole file as byte values."""
+    fd: int = _open(path, 0, 0, "open")
+    out: list[int] = []
+    try:
+        _read_fd(fd, path, 0, -1, out)
+    except FsError as e:
+        __close(i32(fd))
+        raise e
+    __close(i32(fd))
+    return out
+
+
+def read_range(path: str, offset: int, count: int) -> list[int]:
+    """Up to `count` bytes starting at `offset` (fewer at the end of the file)."""
+    fd: int = _open(path, 0, 0, "open")
+    out: list[int] = []
+    try:
+        _read_fd(fd, path, offset, count, out)
+    except FsError as e:
+        __close(i32(fd))
+        raise e
+    __close(i32(fd))
+    return out
+
+
+def read_text(path: str) -> str:
+    """The file decoded as UTF-8."""
+    data: list[int] = read_file(path)
+    raw: list[u8] = []
+    for b in data:
+        raw.append(u8(b))
+    return raw.decode_utf8()
+
+
+def _write_fd(fd: int, path: str, offset: int, data: list[int], positional: bool) -> None:
+    block: int = calloc(_CHUNK, 1)
+    pos: int = 0
+    n: int = len(data)
+    while pos < n:
+        end: int = pos + _CHUNK
+        if end > n:
+            end = n
+        for i in range(pos, end):
+            mem.write_u8(block + (i - pos), data[i])
+        done: int = 0
+        total: int = end - pos
+        while done < total:
+            w: int = 0
+            if positional:
+                w = pwrite64(i32(fd), block + done, total - done, offset + pos + done)
+            else:
+                w = __write(i32(fd), block + done, total - done)
+            if w < 0:
+                e: int = _errno()
+                if e == 4:
+                    continue
+                free(block)
+                raise _err_code("write", path, e)
+            done += w
+        pos = end
+    free(block)
+
+
+def write_file(path: str, data: list[int], mode: int = 438) -> None:
+    """Create or truncate a file and write `data` (`mode` applies to a new file, before umask)."""
+    fd: int = _open(path, _O_WRONLY | _O_CREAT | _O_TRUNC, mode, "open")
+    try:
+        _write_fd(fd, path, 0, data, False)
+    except FsError as e:
+        __close(i32(fd))
+        raise e
+    __close(i32(fd))
+
+
+def write_text(path: str, text: str) -> None:
+    """Write `text` as UTF-8 (create or truncate)."""
+    write_file(path, utf8_bytes(text))
+
+
+def append_file(path: str, data: list[int]) -> None:
+    """Append `data`, creating the file."""
+    fd: int = _open(path, _O_WRONLY | _O_CREAT | _O_APPEND, 438, "open")
+    try:
+        _write_fd(fd, path, 0, data, False)
+    except FsError as e:
+        __close(i32(fd))
+        raise e
+    __close(i32(fd))
+
+
+def write_range(path: str, offset: int, data: list[int]) -> None:
+    """Write `data` at `offset` without truncating (the file is created if missing and
+    grows with zeros when `offset` is past its end)."""
+    fd: int = _open(path, _O_WRONLY | _O_CREAT, 438, "open")
+    try:
+        _write_fd(fd, path, offset, data, True)
+    except FsError as e:
+        __close(i32(fd))
+        raise e
+    __close(i32(fd))
+
+
+def truncate(path: str, size: int) -> None:
+    """Set the length of a file (extends with zeros)."""
+    fd: int = _open(path, _O_WRONLY, 0, "open")
+    rc: int = int(ftruncate64(i32(fd), size))
+    e: int = _errno()
+    __close(i32(fd))
+    if rc != 0:
+        raise _err_code("truncate", path, e)
+
+
+def monotonic_millis() -> int:
+    """Milliseconds on CLOCK_MONOTONIC; only differences mean something."""
+    ts: int = calloc(16, 1)
+    clock_gettime(i32(1), ts)
+    v: int = _u64(ts) * 1000 + _u64(ts + 8) // 1000000
+    free(ts)
+    return v
+
+
+def _seeds() -> list[int]:
+    ts: int = calloc(16, 1)
+    clock_gettime(i32(1), ts)
+    a: int = _u64(ts + 8) + _u64(ts) * 1000003
+    free(ts)
+    return [a & 2147483647, int(getpid())]
+
+
+def _sync_dir(d: str) -> None:
+    fd: int = int(open64(_cstr(d), i32(_O_DIRECTORY | _O_CLOEXEC), u32(0)))
+    if fd >= 0:
+        fsync(i32(fd))
+        __close(i32(fd))
+
+
+def write_atomic(path: str, data: list[int], mode: int = 438) -> None:
+    """Replace the file at once: write a temporary file in the same directory, fsync it,
+    rename it over `path`, then fsync the directory. A reader sees the old or the new
+    content, never a mix; on failure the temporary file is removed and `path` is untouched.
+    An existing file keeps its permission bits; a new one gets `mode` (before umask)."""
+    d: str = P.dir(path, False)
+    s: list[int] = _seeds()
+    keep: int = -1
+    try:
+        keep = _stat(path, True, "stat").mode
+    except FsError:
+        keep = -1
+    tmp: str = ""
+    fd: int = -1
+    attempt: int = 0
+    while True:
+        tmp = P.join(d, temp_name("." + P.base(path, False) + ".tmp", "", s[0], s[1], attempt), False)
+        c: int = _cstr(tmp)
+        fd = int(open64(c, i32(_O_WRONLY | _O_CREAT | _O_EXCL | _O_CLOEXEC), u32(mode)))
+        e: int = _errno()
+        free(c)
+        if fd >= 0:
+            break
+        if e != 17:
+            raise _err_code("write_atomic", path, e)
+        attempt += 1
+        if attempt > 10000:
+            raise _err_code("write_atomic", path, 17)
+    try:
+        _write_fd(fd, path, 0, data, False)
+        if keep >= 0:
+            fchmod(i32(fd), u32(keep))
+        if int(fsync(i32(fd))) != 0:
+            raise _fail("fsync", path)
+    except FsError as ex:
+        __close(i32(fd))
+        _unlink(tmp)
+        raise ex
+    __close(i32(fd))
+    try:
+        rename_path(tmp, path)
+    except FsError as ex2:
+        _unlink(tmp)
+        raise _err_code("write_atomic", path, ex2.code)
+    _sync_dir(d)
+
+
+def make_temp_file(dir_path: str = "", prefix: str = "tmp", suffix: str = "") -> str:
+    """Create a new empty file (mode 0600) with a unique name in `dir_path` (default:
+    `temp_dir()`) and return its path. Creation is exclusive (O_EXCL), so two callers never
+    get the same file."""
+    d: str = dir_path
+    if d == "":
+        d = temp_dir()
+    s: list[int] = _seeds()
+    attempt: int = 0
+    while attempt < 10000:
+        candidate: str = P.join(d, temp_name(prefix, suffix, s[0], s[1], attempt), False)
+        c: int = _cstr(candidate)
+        fd: int = int(open64(c, i32(_O_WRONLY | _O_CREAT | _O_EXCL | _O_CLOEXEC), u32(384)))
+        e: int = _errno()
+        free(c)
+        if fd >= 0:
+            __close(i32(fd))
+            return candidate
+        if e != 17:
+            raise _err_code("make_temp_file", candidate, e)
+        attempt += 1
+    raise _err_code("make_temp_file", d, 17)
+
+
+def make_temp_dir(dir_path: str = "", prefix: str = "tmp") -> str:
+    """Create a new empty directory (mode 0700) with a unique name and return its path."""
+    d: str = dir_path
+    if d == "":
+        d = temp_dir()
+    s: list[int] = _seeds()
+    attempt: int = 0
+    while attempt < 10000:
+        candidate: str = P.join(d, temp_name(prefix, "", s[0], s[1], attempt), False)
+        c: int = _cstr(candidate)
+        rc: int = int(mkdir(c, u32(448)))
+        e: int = _errno()
+        free(c)
+        if rc == 0:
+            return candidate
+        if e != 17:
+            raise _err_code("make_temp_dir", candidate, e)
+        attempt += 1
+    raise _err_code("make_temp_dir", d, 17)
+
+
+# ------------------------------------------------------ permissions, links, times
+
+def set_mode(path: str, mode: int) -> None:
+    """Set the permission bits (chmod); follows symlinks."""
+    c: int = _cstr(path)
+    rc: int = int(chmod(c, u32(mode)))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        raise _err_code("chmod", path, e)
+
+
+def make_symlink(target: str, link_path: str) -> None:
+    """Create a symbolic link `link_path` pointing at `target` (text kept as given)."""
+    a: int = _cstr(target)
+    b: int = _cstr(link_path)
+    rc: int = int(symlink(a, b))
+    e: int = _errno()
+    free(a)
+    free(b)
+    if rc != 0:
+        raise _err_code("symlink", link_path, e)
+
+
+def hard_link(existing: str, new_path: str) -> None:
+    """Create a hard link."""
+    a: int = _cstr(existing)
+    b: int = _cstr(new_path)
+    rc: int = int(link(a, b))
+    e: int = _errno()
+    free(a)
+    free(b)
+    if rc != 0:
+        raise _err_code("link", new_path, e)
+
+
+def read_link(path: str) -> str:
+    """The target text of a symlink."""
+    c: int = _cstr(path)
+    buf: int = calloc(4097, 1)
+    n: int = readlink(c, buf, 4096)
+    e: int = _errno()
+    free(c)
+    if n < 0:
+        free(buf)
+        raise _err_code("readlink", path, e)
+    raw: list[u8] = []
+    for i in range(n):
+        raw.append(u8(mem.read_u8(buf + i)))
+    free(buf)
+    return raw.decode_utf8()
+
+
+def real_path(path: str) -> str:
+    """The canonical absolute path with every symlink resolved (the file must exist)."""
+    c: int = _cstr(path)
+    out: int = calloc(4097, 1)
+    r: int = realpath(c, out)
+    e: int = _errno()
+    free(c)
+    if r == 0:
+        free(out)
+        raise _err_code("realpath", path, e)
+    s: str = _from_c(out, 4096)
+    free(out)
+    return s
+
+
+def set_modified(path: str, sec: int, nsec: int = 0) -> None:
+    """Set the modification time (seconds and nanoseconds since 1970-01-01 UTC)."""
+    c: int = _cstr(path)
+    ts: int = calloc(32, 1)
+    # access time: UTIME_OMIT (1073741822), modification time: given
+    mem.write_u32(ts + 8, 1073741822)
+    mem.write_u32(ts + 12, 0)
+    mem.write_u32(ts + 16, sec % 4294967296)
+    mem.write_u32(ts + 20, sec // 4294967296)
+    mem.write_u32(ts + 24, nsec)
+    rc: int = int(utimensat(i32(_AT_FDCWD), c, ts, i32(0)))
+    e: int = _errno()
+    free(c)
+    free(ts)
+    if rc != 0:
+        raise _err_code("set_modified", path, e)
+
+
+# ------------------------------------------------------------------ copy and move
+
+def copy_file(source: str, target: str) -> None:
+    """Copy a file's contents and permission bits over `target`."""
+    info: FileInfo = stat(source)
+    if info.kind == FILE_DIR:
+        raise _err_code("copy", source, 21)
+    fd_in: int = _open(source, 0, 0, "open")
+    fd_out: int = -1
+    try:
+        fd_out = _open(target, _O_WRONLY | _O_CREAT | _O_TRUNC, info.mode, "open")
+    except FsError as e:
+        __close(i32(fd_in))
+        raise e
+    block: int = calloc(_CHUNK, 1)
+    failed: int = 0
+    while True:
+        n: int = __read(i32(fd_in), block, _CHUNK)
+        if n < 0:
+            if _errno() == 4:
+                continue
+            failed = _errno()
+            break
+        if n == 0:
+            break
+        done: int = 0
+        while done < n:
+            w: int = __write(i32(fd_out), block + done, n - done)
+            if w < 0:
+                if _errno() == 4:
+                    continue
+                failed = _errno()
+                break
+            done += w
+        if failed != 0:
+            break
+    free(block)
+    fchmod(i32(fd_out), u32(info.mode))
+    __close(i32(fd_in))
+    __close(i32(fd_out))
+    if failed != 0:
+        raise _err_code("copy", source + " -> " + target, failed)
+
+
+def copy_dir(source: str, target: str) -> None:
+    """Copy a directory tree into `target` (created; existing files are overwritten).
+    Symbolic links are recreated as links."""
+    entries: list[WalkEntry] = walk(source, -1, False, False)
+    for en in entries:
+        rel: str = ""
+        if en.path != source:
+            rel = P.rel(source, en.path, False)
+        dest: str = target
+        if rel != "":
+            dest = P.join(target, rel, False)
+        if en.kind == FILE_DIR:
+            create_dir_all(dest)
+        elif en.kind == FILE_SYMLINK:
+            make_symlink(read_link(en.path), dest)
+        else:
+            copy_file(en.path, dest)
+
+
+def move_path(source: str, target: str) -> None:
+    """Rename, or copy and delete when the target is on another file system (fs_extra move)."""
+    try:
+        rename_path(source, target)
+        return
+    except FsError as e:
+        if e.kind != KIND_CROSS_DEVICE:
+            raise e
+    if lstat(source).kind == FILE_DIR:
+        copy_dir(source, target)
+        remove_all(source)
+    else:
+        copy_file(source, target)
+        remove_file(source)
+
+
+def dir_size(path: str) -> int:
+    """Total size in bytes of the regular files below `path` (fs_extra dir::get_size)."""
+    total: int = 0
+    for en in walk(path, -1, False, False):
+        if en.kind == FILE_REGULAR:
+            total += lstat(en.path).size
+    return total
+
+
+def free_space(path: str) -> int:
+    """Bytes available to an unprivileged caller on the file system of `path`."""
+    c: int = _cstr(path)
+    buf: int = calloc(128, 1)
+    rc: int = int(statvfs(c, buf))
+    e: int = _errno()
+    free(c)
+    if rc != 0:
+        free(buf)
+        raise _err_code("free_space", path, e)
+    v: int = _u64(buf + 8) * _u64(buf + 32)
+    free(buf)
+    return v

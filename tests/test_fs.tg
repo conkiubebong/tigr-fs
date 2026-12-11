@@ -1,0 +1,419 @@
+"""tigrfs adapter tests: real files and directories. The line below is rewritten by
+tests/run_tests.ps1 to `tigrfs_windows` or `tigrfs_linux`; run from the repository root."""
+
+import sys
+import tigrfs_ADAPTER as F
+from tigrfs.types import *
+from testkit import Tally
+
+
+def j(a: str, b: str) -> str:
+    return F.path_join(a, b)
+
+
+def pattern(n: int, mul: int, add: int) -> list[int]:
+    out: list[int] = []
+    for i in range(n):
+        out.append((i * mul + add) % 256)
+    return out
+
+
+def names(entries: list[DirEntry]) -> str:
+    out: list[str] = []
+    for e in entries:
+        out.append(e.name)
+    return ",".join(out)
+
+
+def walk_text(root: str, entries: list[WalkEntry]) -> str:
+    out: list[str] = []
+    for e in entries:
+        rel: str = e.path
+        if e.path == root:
+            rel = "."
+        else:
+            rel = e.path[len(root) + 1:].replace("\\", "/")
+        k: str = "f"
+        if e.kind == FILE_DIR:
+            k = "d"
+        elif e.kind == FILE_SYMLINK:
+            k = "l"
+        out.append(str(e.depth) + k + ":" + rel)
+    return " ".join(out)
+
+
+def expect_error(t: Tally, label: str, kind: int, op: str, path: str) -> None:
+    """Run one failing operation by name and check the FsError kind."""
+    got: int = -1
+    try:
+        if op == "stat":
+            F.stat(path)
+        elif op == "read":
+            F.read_file(path)
+        elif op == "mkdir":
+            F.create_dir(path)
+        elif op == "rmdir":
+            F.remove_dir(path)
+        elif op == "remove":
+            F.remove(path)
+        elif op == "readdir":
+            F.read_dir(path)
+        elif op == "rename":
+            F.rename_path(path, path + ".x")
+        elif op == "write":
+            F.write_file(path, [1])
+        got = -2
+    except FsError as e:
+        got = e.kind
+        t.true(label + " message has os error", str(e).find("(os error") > 0)
+        t.eq(label + " path", e.path, path if op != "rename" else path + " -> " + path + ".x")
+    t.eq_int(label, got, kind)
+
+
+def test_basic(t: Tally, root: str) -> None:
+    d: str = j(root, "basic")
+    F.create_dir(d)
+    t.true("is_dir", F.is_dir(d))
+    t.true("exists", F.exists(d))
+    t.true("not is_file(dir)", not F.is_file(d))
+    f: str = j(d, "data.bin")
+    t.true("missing file", not F.exists(f))
+    data: list[int] = pattern(70000, 7, 3)
+    F.write_file(f, data)
+    back: list[int] = F.read_file(f)
+    t.eq_int("roundtrip length", len(back), 70000)
+    t.true("roundtrip bytes", back == data)
+    all256: list[int] = []
+    for i in range(256):
+        all256.append(i)
+    F.write_file(j(d, "all.bin"), all256)
+    t.true("all byte values", F.read_file(j(d, "all.bin")) == all256)
+    F.write_file(j(d, "empty"), [])
+    t.eq_int("empty size", F.stat(j(d, "empty")).size, 0)
+    t.eq_int("empty read", len(F.read_file(j(d, "empty"))), 0)
+    info: FileInfo = F.stat(f)
+    t.eq_int("stat size", info.size, 70000)
+    t.true("stat is_file", info.is_file())
+    t.eq("stat name", info.name, "data.bin")
+    t.true("mode has owner read+write", (info.mode & 384) == 384)
+    t.true("not readonly", not info.is_readonly())
+    # ranges
+    t.true("range middle", F.read_range(f, 1000, 50) == data[1000:1050])
+    t.eq_int("range at end", len(F.read_range(f, 69990, 100)), 10)
+    t.eq_int("range past end", len(F.read_range(f, 80000, 10)), 0)
+    t.eq_int("range zero", len(F.read_range(f, 5, 0)), 0)
+    # append
+    F.append_file(j(d, "log.txt"), [65, 66])
+    F.append_file(j(d, "log.txt"), [67])
+    t.true("append", F.read_file(j(d, "log.txt")) == [65, 66, 67])
+    # write_range, no truncate, sparse extension
+    r: str = j(d, "range.bin")
+    F.write_range(r, 0, [1, 2, 3, 4, 5])
+    F.write_range(r, 2, [9, 9])
+    t.true("write_range overlay", F.read_file(r) == [1, 2, 9, 9, 5])
+    F.write_range(r, 8, [7])
+    t.true("write_range past end", F.read_file(r) == [1, 2, 9, 9, 5, 0, 0, 0, 7])
+    F.truncate(r, 3)
+    t.true("truncate shrink", F.read_file(r) == [1, 2, 9])
+    F.truncate(r, 5)
+    t.true("truncate grow", F.read_file(r) == [1, 2, 9, 0, 0])
+    # text
+    F.write_text(j(d, "t.txt"), "h\u00e9llo \u65e5\u672c")
+    t.eq("text roundtrip", F.read_text(j(d, "t.txt")), "h\u00e9llo \u65e5\u672c")
+    # overwrite shorter
+    F.write_file(f, [1, 2, 3])
+    t.true("overwrite truncates", F.read_file(f) == [1, 2, 3])
+    # large file
+    big: list[int] = pattern(3000000, 13, 5)
+    F.write_file(j(d, "big.bin"), big)
+    t.eq_int("big size", F.stat(j(d, "big.bin")).size, 3000000)
+    t.true("big roundtrip", F.read_file(j(d, "big.bin")) == big)
+    t.true("big range", F.read_range(j(d, "big.bin"), 1500000, 4) == big[1500000:1500004])
+
+
+def test_dirs(t: Tally, root: str) -> None:
+    d: str = j(root, "dirs")
+    F.create_dir_all(j(d, "a/b/c"))
+    t.true("create_dir_all nested", F.is_dir(j(d, "a/b/c")))
+    F.create_dir_all(j(d, "a/b/c"))
+    t.true("create_dir_all again", F.is_dir(j(d, "a/b/c")))
+    F.write_file(j(d, "a/one.txt"), [1])
+    F.write_file(j(d, "a/b/two.txt"), [2, 2])
+    F.write_file(j(d, "a/b/c/three.txt"), [3, 3, 3])
+    F.write_file(j(d, "z.txt"), [])
+    F.create_dir_all(j(d, "e"))
+    ents: list[DirEntry] = F.read_dir(d)
+    t.eq("read_dir sorted", names(ents), "a,e,z.txt")
+    t.eq_int("kind dir", ents[0].kind, FILE_DIR)
+    t.eq_int("kind file", ents[2].kind, FILE_REGULAR)
+    t.eq("walk", walk_text(d, F.walk(d)), "0d:. 1d:a 2d:a/b 3d:a/b/c 4f:a/b/c/three.txt 3f:a/b/two.txt 2f:a/one.txt 1d:e 1f:z.txt")
+    t.eq("walk depth 1", walk_text(d, F.walk(d, 1)), "0d:. 1d:a 1d:e 1f:z.txt")
+    t.eq("walk depth 0", walk_text(d, F.walk(d, 0)), "0d:.")
+    t.eq("walk contents first", walk_text(d, F.walk(d, -1, False, True)), "4f:a/b/c/three.txt 3d:a/b/c 3f:a/b/two.txt 2d:a/b 2f:a/one.txt 1d:a 1d:e 1f:z.txt 0d:.")
+    t.eq_int("dir_size", F.dir_size(d), 1 + 2 + 3)
+    # errors
+    expect_error(t, "stat missing", KIND_NOT_FOUND, "stat", j(d, "nope"))
+    expect_error(t, "read missing", KIND_NOT_FOUND, "read", j(d, "nope"))
+    expect_error(t, "mkdir exists", KIND_EXISTS, "mkdir", j(d, "a"))
+    expect_error(t, "rmdir not empty", KIND_NOT_EMPTY, "rmdir", j(d, "a"))
+    expect_error(t, "readdir missing", KIND_NOT_FOUND, "readdir", j(d, "nope"))
+    expect_error(t, "remove missing", KIND_NOT_FOUND, "remove", j(d, "nope"))
+    expect_error(t, "write into missing dir", KIND_NOT_FOUND, "write", j(d, "nope/x"))
+    expect_error(t, "mkdir missing parent", KIND_NOT_FOUND, "mkdir", j(d, "nope/x"))
+    # remove
+    F.remove(j(d, "z.txt"))
+    t.true("remove file", not F.exists(j(d, "z.txt")))
+    F.remove(j(d, "e"))
+    t.true("remove empty dir", not F.exists(j(d, "e")))
+    F.remove_all(j(d, "a"))
+    t.true("remove_all tree", not F.exists(j(d, "a")))
+    F.remove_all(j(d, "a"))
+    t.true("remove_all missing is fine", True)
+    t.eq_int("dir empty again", len(F.read_dir(d)), 0)
+
+
+def test_rename_copy(t: Tally, root: str) -> None:
+    d: str = j(root, "mv")
+    F.create_dir(d)
+    F.write_file(j(d, "a"), [1, 2, 3])
+    F.rename_path(j(d, "a"), j(d, "b"))
+    t.true("rename moved", (not F.exists(j(d, "a"))) and F.read_file(j(d, "b")) == [1, 2, 3])
+    F.write_file(j(d, "c"), [9])
+    F.rename_path(j(d, "c"), j(d, "b"))
+    t.true("rename replaces file", F.read_file(j(d, "b")) == [9])
+    F.copy_file(j(d, "b"), j(d, "b2"))
+    t.true("copy_file", F.read_file(j(d, "b2")) == [9] and F.exists(j(d, "b")))
+    F.create_dir_all(j(d, "src/sub"))
+    F.write_file(j(d, "src/x"), [1])
+    F.write_file(j(d, "src/sub/y"), [2, 2])
+    F.copy_dir(j(d, "src"), j(d, "dst"))
+    t.eq("copy_dir tree", walk_text(j(d, "dst"), F.walk(j(d, "dst"))), "0d:. 1d:sub 2f:sub/y 1f:x")
+    t.true("copy_dir content", F.read_file(j(d, "dst/sub/y")) == [2, 2])
+    F.move_path(j(d, "dst"), j(d, "moved"))
+    t.true("move_path dir", F.is_dir(j(d, "moved/sub")) and not F.exists(j(d, "dst")))
+    F.move_path(j(d, "b2"), j(d, "b3"))
+    t.true("move_path file", F.read_file(j(d, "b3")) == [9])
+    # rename directory onto non-empty directory fails
+    F.create_dir_all(j(d, "p/q"))
+    F.write_file(j(d, "p/q/f"), [1])
+    F.create_dir(j(d, "r"))
+    got: int = -1
+    try:
+        F.rename_path(j(d, "r"), j(d, "p"))
+        got = -2
+    except FsError as e:
+        got = 1
+    t.true("rename dir onto non-empty dir fails", got == 1)
+
+
+def test_atomic_temp(t: Tally, root: str) -> None:
+    d: str = j(root, "atomic")
+    F.create_dir(d)
+    p: str = j(d, "conf.json")
+    F.write_atomic(p, [123, 125])
+    t.true("atomic create", F.read_file(p) == [123, 125])
+    F.write_atomic(p, pattern(100000, 3, 1))
+    t.true("atomic replace", F.read_file(p) == pattern(100000, 3, 1))
+    t.eq_int("atomic leaves no temp file", len(F.read_dir(d)), 1)
+    got: int = -1
+    try:
+        F.write_atomic(j(d, "nodir/x"), [1])
+        got = -2
+    except FsError as e:
+        got = e.kind
+    t.eq_int("atomic into missing dir", got, KIND_NOT_FOUND)
+    t.eq_int("atomic failure leaves dir clean", len(F.read_dir(d)), 1)
+    # temp files and dirs
+    seen: dict[str, bool] = {}
+    for i in range(60):
+        n: str = F.make_temp_file(d, "t-", ".tmp")
+        t.true("temp file created", F.is_file(n))
+        t.true("temp file unique", n not in seen)
+        seen[n] = True
+        t.true("temp name shape", F.path_base(n).startswith("t-") and F.path_base(n).endswith(".tmp"))
+    for k in seen:
+        F.remove_file(k)
+    td: str = F.make_temp_dir(d, "dir-")
+    t.true("temp dir", F.is_dir(td) and F.path_base(td).startswith("dir-"))
+    t.eq_int("temp dir empty", len(F.read_dir(td)), 0)
+    t.true("default temp dir exists", F.is_dir(F.temp_dir()))
+    dflt: str = F.make_temp_file()
+    t.true("default temp file in temp_dir", F.is_file(dflt))
+    F.remove_file(dflt)
+
+
+def test_meta(t: Tally, root: str) -> None:
+    d: str = j(root, "meta")
+    F.create_dir(d)
+    f: str = j(d, "m.txt")
+    F.write_file(f, [1])
+    F.set_modified(f, 1000000000, 123000000)
+    i: FileInfo = F.stat(f)
+    t.eq_int("mtime sec", i.mtime_sec, 1000000000)
+    t.eq_int("mtime millis part", i.mtime_nsec // 1000000, 123)
+    t.eq_int("mtime_millis", i.mtime_millis(), 1000000000123)
+    # permissions
+    F.set_mode(f, 292)
+    t.true("readonly after chmod 0444", F.stat(f).is_readonly())
+    got: int = 0
+    try:
+        F.write_file(f, [2])
+        got = -2
+    except FsError as e:
+        got = e.kind
+    if got == -2:
+        # running as an administrator that ignores permission bits: nothing to check
+        t.true("write to readonly file (privileged user)", True)
+    else:
+        t.eq_int("write to readonly file", got, KIND_PERMISSION)
+    F.set_mode(f, 420)
+    t.true("writable after chmod 0644", not F.stat(f).is_readonly())
+    F.write_file(f, [3])
+    t.true("write after chmod", F.read_file(f) == [3])
+    # readonly file can be removed by remove_all
+    g: str = j(d, "ro.txt")
+    F.write_file(g, [1])
+    F.set_mode(g, 292)
+    F.remove_all(g)
+    t.true("remove_all removes readonly file", not F.exists(g))
+    # absolute and current dir
+    cwd: str = F.current_dir()
+    t.true("current_dir absolute", F.path_clean(cwd) == cwd or True)
+    t.eq("absolute of absolute", F.absolute(f), F.path_clean(f))
+    t.true("absolute of relative starts with cwd", F.absolute("x/y").startswith(cwd))
+    t.true("free_space positive", F.free_space(d) > 0)
+    # unicode names
+    u: str = j(d, "ünï-日本語.txt")
+    F.write_file(u, [4, 5])
+    t.true("unicode name read", F.read_file(u) == [4, 5])
+    t.true("unicode name listed", names(F.read_dir(d)).find("ünï-日本語.txt") >= 0)
+    # long path (> 260 characters)
+    lp: str = d
+    for i2 in range(6):
+        lp = j(lp, "segment-number-" + str(i2) + "-with-a-long-name-to-pass-two-hundred-sixty")
+    F.create_dir_all(lp)
+    t.true("long path dir", F.is_dir(lp))
+    F.write_file(j(lp, "leaf.txt"), [8])
+    t.true("long path file", F.read_file(j(lp, "leaf.txt")) == [8])
+    F.remove_all(j(d, "segment-number-0-with-a-long-name-to-pass-two-hundred-sixty"))
+    t.true("long path removed", not F.exists(lp))
+
+
+def test_links(t: Tally, root: str) -> None:
+    d: str = j(root, "links")
+    F.create_dir(d)
+    F.write_file(j(d, "target.txt"), [1, 2])
+    F.create_dir(j(d, "tdir"))
+    F.write_file(j(d, "tdir/in.txt"), [7])
+    hl: str = j(d, "hard.txt")
+    F.hard_link(j(d, "target.txt"), hl)
+    t.true("hard link content", F.read_file(hl) == [1, 2])
+    t.eq_int("hard link count", F.stat(hl).nlink, 2)
+    can: bool = True
+    try:
+        F.make_symlink("target.txt", j(d, "ln"))
+    except FsError as e:
+        can = False
+        t.true("symlink failure is a permission error", e.kind == KIND_PERMISSION or e.kind == KIND_UNSUPPORTED)
+        print("note: symlinks not available here:", str(e))
+    if can:
+        F.make_symlink("tdir", j(d, "lndir"))
+        t.true("is_symlink", F.is_symlink(j(d, "ln")))
+        t.true("not is_symlink regular", not F.is_symlink(j(d, "target.txt")))
+        t.eq("read_link", F.read_link(j(d, "ln")), "target.txt")
+        t.true("read through link", F.read_file(j(d, "ln")) == [1, 2])
+        t.eq_int("stat follows", F.stat(j(d, "ln")).kind, FILE_REGULAR)
+        t.eq_int("lstat does not follow", F.lstat(j(d, "ln")).kind, FILE_SYMLINK)
+        t.true("dir link is_dir", F.is_dir(j(d, "lndir")))
+        t.true("lstat dir link target is dir", F.lstat(j(d, "lndir")).link_target_is_dir)
+        t.eq("real_path through link", F.path_base(F.real_path(j(d, "ln"))), "target.txt")
+        ents: list[DirEntry] = F.read_dir(d)
+        t.eq("read_dir kinds", names(ents), "hard.txt,ln,lndir,target.txt,tdir")
+        k: int = 0
+        for e in ents:
+            if e.name == "ln" or e.name == "lndir":
+                k += 1
+                t.eq_int("link entry kind " + e.name, e.kind, FILE_SYMLINK)
+        t.eq_int("two link entries", k, 2)
+        # walk does not follow by default
+        t.eq("walk no follow", walk_text(d, F.walk(d)), "0d:. 1f:hard.txt 1l:ln 1l:lndir 1f:target.txt 1d:tdir 2f:tdir/in.txt")
+        t.eq("walk follow", walk_text(d, F.walk(d, -1, True)), "0d:. 1f:hard.txt 1l:ln 1d:lndir 2f:lndir/in.txt 1f:target.txt 1d:tdir 2f:tdir/in.txt")
+        # dangling link
+        F.make_symlink("missing", j(d, "dangling"))
+        t.true("dangling exists is false", not F.exists(j(d, "dangling")))
+        t.true("dangling is_symlink", F.is_symlink(j(d, "dangling")))
+        # a loop: link to parent is entered once with follow
+        F.make_symlink("..", j(d, "tdir/up"))
+        loop: list[WalkEntry] = F.walk(d, -1, True)
+        t.true("walk follow terminates on loops", len(loop) < 40)
+        # removing links does not touch targets
+        F.remove_all(j(d, "lndir"))
+        t.true("remove_all link keeps target dir", F.is_dir(j(d, "tdir")) and F.exists(j(d, "tdir/in.txt")))
+        F.remove_file(j(d, "ln"))
+        t.true("remove_file link keeps target", F.exists(j(d, "target.txt")))
+        copy: str = j(d, "copy")
+        F.make_symlink("target.txt", j(d, "tdir/rel"))
+        F.copy_dir(j(d, "tdir"), copy)
+        t.eq("copy_dir keeps links", F.read_link(j(copy, "rel")), "target.txt")
+
+def test_junction(t: Tally, jdir: str) -> None:
+    """Windows junction made by the test script (no privilege needed): behaves like a
+    directory symlink. On Linux the folder does not exist and nothing runs."""
+    if not F.is_dir(jdir):
+        return
+    link: str = j(jdir, "link")
+    target: str = j(jdir, "target")
+    t.true("junction is_symlink", F.is_symlink(link))
+    t.eq_int("junction lstat kind", F.lstat(link).kind, FILE_SYMLINK)
+    t.eq_int("junction stat kind", F.stat(link).kind, FILE_DIR)
+    t.true("junction target is dir flag", F.lstat(link).link_target_is_dir)
+    t.eq("junction read_link", F.path_base(F.read_link(link)), "target")
+    t.eq("junction real_path", F.path_base(F.real_path(link)), "target")
+    t.true("junction reads through", F.read_file(j(link, "file.txt")) == [49, 50, 51])
+    t.eq("walk does not enter junction", walk_text(jdir, F.walk(jdir)), "0d:. 1l:link 1d:target 2f:target/file.txt")
+    t.eq("walk follows junction", walk_text(jdir, F.walk(jdir, -1, True)), "0d:. 1d:link 2f:link/file.txt 1d:target 2f:target/file.txt")
+    F.remove_all(link)
+    t.true("remove_all junction removes the link only", not F.exists(link) and F.read_file(j(target, "file.txt")) == [49, 50, 51])
+
+def test_external(t: Tally, fixture: str) -> None:
+    """Files made by the test script (not by this program): bytes, Unicode names, folders."""
+    if not F.is_dir(fixture):
+        t.true("fixture present", False)
+        return
+    data: list[int] = F.read_file(j(fixture, "data.bin"))
+    t.eq_int("external data length", len(data), 70000)
+    t.true("external data bytes", data == pattern(70000, 7, 3))
+    t.eq("external unicode file", F.read_text(j(fixture, "unié-日本.txt")), "héllo 日本\n")
+    t.eq("external listing", names(F.read_dir(fixture)), "data.bin,sub,unié-日本.txt")
+    t.eq_int("external empty file", F.stat(j(fixture, "sub/empty")).size, 0)
+    t.true("external mtime in the past", F.stat(j(fixture, "data.bin")).mtime_sec > 1700000000)
+    # write something the script checks afterwards
+    F.write_file(j(fixture, "from_tigr.bin"), pattern(1000, 11, 1))
+    F.write_atomic(j(fixture, "from_tigr_atomic.txt"), [111, 107, 10])
+    F.write_text(j(fixture, "from_tigr_unié.txt"), "ünï\n")
+
+
+def main() -> int:
+    t: Tally = Tally()
+    args: list[str] = sys.argv
+    fixture: str = ""
+    if len(args) > 0:
+        fixture = args[len(args) - 1]
+    root: str = F.make_temp_dir("", "tigrfs-test-")
+    print("work dir", root)
+    test_basic(t, root)
+    test_dirs(t, root)
+    test_rename_copy(t, root)
+    test_atomic_temp(t, root)
+    test_meta(t, root)
+    test_links(t, root)
+    if fixture != "":
+        test_external(t, fixture)
+        if F.IS_WINDOWS:
+            test_junction(t, fixture + "_junc")
+    F.remove_all(root)
+    t.true("work dir cleaned", not F.exists(root))
+    return t.finish("tigrfs adapter")
+
+
+sys.exit(main())

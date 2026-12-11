@@ -1,0 +1,88 @@
+"""Rust std::path golden vectors (Windows: std on a Windows host; Unix: typed-path UnixPath)."""
+
+import fs
+import tigrfs.rustpath as P
+from testkit import Tally, fields
+
+
+def comp_text(path: str, w: bool) -> str:
+    c: P.Components = P.components(path, w)
+    parts: list[str] = []
+    for i in range(c.count()):
+        k: int = c.kinds[i]
+        tag: str = "N"
+        if k == P.COMP_PREFIX:
+            tag = "P"
+        elif k == P.COMP_ROOT:
+            tag = "R"
+        elif k == P.COMP_CUR:
+            tag = "C"
+        elif k == P.COMP_PARENT:
+            tag = "D"
+        if k == P.COMP_ROOT:
+            parts.append("R:")
+        else:
+            parts.append(tag + ":" + c.texts[i])
+    return "|".join(parts)
+
+
+def opt(has: bool, text: str) -> str:
+    if has:
+        return "S" + text
+    return "N"
+
+
+def rust_op(t: Tally, w: bool, f: list[str], line: str) -> None:
+    op: str = f[0]
+    want: str = f[len(f) - 1]
+    a: str = f[1]
+    b: str = f[2] if len(f) > 3 else ""
+    if op == "components":
+        t.eq(line, comp_text(a, w), want)
+    elif op == "file_name":
+        t.eq(line, opt(P.has_file_name(a, w), P.file_name(a, w)), want)
+    elif op == "file_stem":
+        t.eq(line, opt(P.has_file_name(a, w), P.file_stem(a, w)), want)
+    elif op == "extension":
+        t.eq(line, opt(P.has_extension(a, w), P.extension(a, w)), want)
+    elif op == "parent":
+        t.eq(line, opt(P.has_parent(a, w), P.parent(a, w)), want)
+    elif op == "is_absolute":
+        t.eq(line, "true" if P.is_absolute(a, w) else "false", want)
+    elif op == "with_extension":
+        t.eq(line, P.with_extension(a, b, w), want)
+    elif op == "with_file_name":
+        t.eq(line, P.with_file_name(a, b, w), want)
+    elif op == "strip_prefix":
+        ok: bool = P.starts_with(a, b, w)
+        t.eq(line, opt(ok, P.strip_prefix(a, b, w)), want)
+    elif op == "starts_with":
+        t.eq(line, "true" if P.starts_with(a, b, w) else "false", want)
+    elif op == "ends_with":
+        t.eq(line, "true" if P.ends_with(a, b, w) else "false", want)
+    elif op == "push":
+        t.eq(line, P.push(a, b, w), want)
+    else:
+        t.true("unknown op " + op, False)
+
+
+def run_file(t: Tally, path: str, w: bool) -> None:
+    lines: list[str] = fs.read_text(path).split("\n")
+    n: int = 0
+    for line in lines:
+        if line == "":
+            continue
+        rust_op(t, w, fields(line), ("W " if w else "U ") + line)
+        n += 1
+    print(path, n, "vectors")
+
+
+def main() -> int:
+    t: Tally = Tally()
+    run_file(t, "tests/golden_rust_unix.txt", False)
+    run_file(t, "tests/golden_rust_windows.txt", True)
+    return t.finish("rust path golden")
+
+
+import sys
+sys.exit(main())
