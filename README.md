@@ -4,7 +4,7 @@ Portable file system for Tigr programs on Windows and Linux: stat, directories, 
 
 ## Capabilities
 
-Install with `daomai install tigr-fs`. The Windows adapter needs `tigr-win32` (installed as a dependency). Verified targets: Windows x64 and Linux x64 (cross-built, run in WSL Debian).
+Install with `daomai install tigr-fs-0.1.1`. DaoMai 0.2.4 does not install dependencies: for programs built for Windows also run `daomai install tigr-win32-0.1.0` (the Linux adapter needs nothing else). Verified targets: Windows x64 and Linux x64 (cross-built, run in WSL Debian).
 
 | Import | Task | Public API |
 | --- | --- | --- |
