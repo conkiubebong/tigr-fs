@@ -21,7 +21,9 @@
     }
   },
   "imports": [
-    "tigrfs"
+    "tigrfs",
+    "tigrfs_windows",
+    "tigrfs_linux"
   ],
   "verified_targets": [
     "windows-x64",
