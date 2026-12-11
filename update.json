@@ -1,11 +1,19 @@
 {
   "name": "tigr-fs",
   "description": "Portable file system for Tigr on Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temp files, symlinks, paths.",
-  "latest": "v0.1.0",
+  "latest": "v0.1.1",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-fs/releases/download/v0.1.0/tigr-fs-v0.1.0.zip",
       "sha256": "b428d8d3ff71dfead5ca49779e702bfc8a6ca9437bf284ce65f2af2154b5bf83",
+      "date": "2026-12-12",
+      "dependencies": {
+        "tigr-win32": "v0.1.0"
+      }
+    },
+    "v0.1.1": {
+      "url": "https://github.com/conkiubebong/tigr-fs/releases/download/v0.1.1/tigr-fs-v0.1.1.zip",
+      "sha256": "343dbc7cf6fc950bd43d20429e410c70ffd700d76400a62ae4422121bbe23a74",
       "date": "2026-12-12",
       "dependencies": {
         "tigr-win32": "v0.1.0"
