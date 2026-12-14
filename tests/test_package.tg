@@ -1,0 +1,42 @@
+"""The `tigr_fs` package re-exports the portable API; run from the repository root."""
+
+import sys
+from tigr_fs import *
+from testkit import Tally
+
+
+def main() -> int:
+    t: Tally = Tally()
+    t.eq("join", join("a", "b/../c", False), "a/c")
+    t.eq("join windows", join_list(["C:\\a", "b"], True), "C:\\a\\b")
+    t.eq("clean", clean("a//b/.", False), "a/b")
+    t.eq("base", base("/x/y.txt", False), "y.txt")
+    t.eq("dir", dir("/x/y.txt", False), "/x")
+    t.eq("ext", ext("y.txt", False), ".txt")
+    t.true("match", match("*.tg", "a.tg", False))
+    t.eq("rel", rel("/a/b", "/a/c", False), "../c")
+    t.eq("file_name", file_name("/x/y.tar.gz", False), "y.tar.gz")
+    t.eq("file_stem", file_stem("/x/y.tar.gz", False), "y.tar")
+    t.eq("extension", extension("/x/y.tar.gz", False), "gz")
+    t.eq("parent", parent("/x/y", False), "/x")
+    t.eq("push", push("/x", "y", False), "/x/y")
+    t.true("starts_with", starts_with("/x/y", "/x", False))
+    c: Components = components("/x", False)
+    t.eq_int("components", c.count(), 2)
+    t.eq_int("root kind", c.kinds[0], COMP_ROOT)
+    t.eq_int("errno", kind_of_errno(2), KIND_NOT_FOUND)
+    t.eq_int("win32", kind_of_win32(183), KIND_EXISTS)
+    e: FsError = FsError("read", "p", 2, KIND_NOT_FOUND, "missing")
+    t.eq("error text", str(e), "read p: missing (os error 2)")
+    entries: list[DirEntry] = [DirEntry("b", FILE_REGULAR), DirEntry("a", FILE_DIR)]
+    sort_entries(entries)
+    t.eq("sorted", entries[0].name, "a")
+    w: Walker = Walker("r", FILE_DIR, 1, False, "/")
+    w.add_listing(w.next_dir(), entries)
+    found: list[WalkEntry] = w.ordered()
+    t.eq("walker", found[2].path, "r/b")
+    t.eq_int("utf8", len(utf8_bytes("ab")), 2)
+    return t.finish("tigr_fs package")
+
+
+sys.exit(main())

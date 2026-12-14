@@ -1,7 +1,7 @@
 # Runs the tigrfs tests. From a clean checkout:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-NoLinux]
 # Needs `daomai install tigr-win32-0.1.0` in the repository root (done here when modules\ is missing).
-# Windows: pure path tests (`daomai run`) and the adapter tests as a native build.
+# Windows: pure path and package tests (`daomai run`) and the adapter tests as a native build.
 # Linux:   the same cross-built with --target linux-x64 and run in WSL (distribution Debian).
 param(
     [string]$Daomai = 'e:\github\Tigr\work\release\v0.2.4\payload\daomai.exe',
@@ -47,7 +47,7 @@ function Check-Fixture([string]$dir) {
     if (-not $ok) { Write-Host "FAILED: files written by Tigr do not match (checked outside Tigr)"; $script:fail++ } else { Write-Host "files written by Tigr verified outside Tigr" }
 }
 
-foreach ($n in 'test_path_go', 'test_path_rust') {
+foreach ($n in 'test_path_go', 'test_path_rust', 'test_package') {
     Step "windows $n (daomai run)" { & $Daomai run --path . "tests\$n.tg" }
 }
 $gen = (Get-Content tests\test_fs.tg -Raw -Encoding utf8)
@@ -59,7 +59,7 @@ Check-Fixture $fx
 if (-not $NoLinux) {
     $wslRoot = (wsl -d $Distro -- wslpath -a ($root -replace '\\', '/')).Trim()
     [IO.File]::WriteAllText("$root\out\gen_linux.tg", $gen.Replace('tigrfs_ADAPTER', 'tigrfs_linux'), (New-Object Text.UTF8Encoding $false))
-    foreach ($n in 'test_path_go', 'test_path_rust') {
+    foreach ($n in 'test_path_go', 'test_path_rust', 'test_package') {
         Step "linux build $n" { & $Daomai build --path . "tests\$n.tg" -o "out\$n.elf" --target linux-x64 }
         Step "linux run $n" { wsl -d $Distro -- bash -c "cd '$wslRoot' && ./out/$n.elf" }
     }

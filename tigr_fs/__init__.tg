@@ -1,0 +1,23 @@
+"""tigr_fs: the portable part of tigr-fs in one import.
+
+Re-exports the pure code of `tigrfs`: errors and file types, the directory walker, the Go
+`path/filepath` rules and the Rust `std::path` rules. It makes no operating system calls and
+needs no other module. For real files and directories import the adapter that matches the
+build target, `tigrfs_windows` or `tigrfs_linux`. See docs/README.md.
+"""
+
+from tigrfs.types import FsError, FileInfo, DirEntry, WalkEntry
+from tigrfs.types import KIND_OTHER, KIND_NOT_FOUND, KIND_EXISTS, KIND_PERMISSION, KIND_NOT_EMPTY
+from tigrfs.types import KIND_IS_DIR, KIND_NOT_DIR, KIND_INVALID, KIND_BUSY, KIND_CROSS_DEVICE
+from tigrfs.types import KIND_LOOP, KIND_NO_SPACE, KIND_NAME_TOO_LONG, KIND_UNSUPPORTED
+from tigrfs.types import FILE_NONE, FILE_REGULAR, FILE_DIR, FILE_SYMLINK, FILE_OTHER
+from tigrfs.types import kind_of_errno, kind_of_win32, sort_entries, temp_name, utf8_bytes
+from tigrfs.walk import Walker
+from tigrfs.path import sep, is_sep, same_word, volume_len, volume_name, to_slash, from_slash
+from tigrfs.path import is_abs, clean, split_dir, split_file, ext, base, dir, join_list, join
+from tigrfs.path import split_list, rel, match, is_local, is_reserved_name
+from tigrfs.rustpath import Components, COMP_PREFIX, COMP_ROOT, COMP_CUR, COMP_PARENT, COMP_NORMAL
+from tigrfs.rustpath import PREFIX_NONE, PREFIX_DISK, PREFIX_OTHER, prefix_len, prefix_kind
+from tigrfs.rustpath import components, file_name, has_file_name, has_parent, parent, file_stem
+from tigrfs.rustpath import extension, has_extension, with_extension, with_file_name, push
+from tigrfs.rustpath import is_absolute, has_root, starts_with, ends_with, strip_prefix
