@@ -2,14 +2,14 @@
 
 ## Two adapters, one pure core
 
-In compiler 0.2.4 a Linux ELF that contains any `kernel32` extern traps at start, a Windows exe that contains a `libc.so.6` extern does not load, and there is no conditional import. One source file cannot serve both systems. The adapters therefore expose the same function names and the program picks one import line, like `tigr-serial`. Everything that is not an OS call (path rules, error kinds and their mapping, `FileInfo`, the walk order, temporary names) is in the pure core and tested once against Go and Rust on both targets.
+In compiler 0.2.4 a Linux ELF that contains any `kernel32` extern traps at start, a Windows exe that contains a `libc.so.6` extern does not load, and there is no conditional import. One source file cannot serve both systems. The adapters therefore expose the same function names and the program picks one import line, like `tigr_serial`. Everything that is not an OS call (path rules, error kinds and their mapping, `FileInfo`, the walk order, temporary names) is in the pure core and tested once against Go and Rust on both targets.
 
 ```mermaid
 graph TD
     W[tigrfs_windows] --> C[tigrfs: types, walk, path, rustpath]
     L[tigrfs_linux] --> C
     P[tigr_fs] --> C
-    W --> T[tigr-win32]
+    W --> T[tigr_win32]
     W --> K[kernel32]
     L --> G[libc]
 ```
@@ -20,7 +20,7 @@ graph TD
 
 ## Windows adapter
 
-Built on `tigr-win32` (installed, not copied) for file I/O, `FindFirstFileW` listing, text conversion and error messages. The adapter adds what the thin binding lacks: stat by handle (size, mtime, link count, file id, reparse tag), exclusive create, junctions and symlinks, `readlink` through `FSCTL_GET_REPARSE_POINT`, `realpath`, `set_modified`, the long path prefix, and read-only handling in delete and chmod. Extern declarations shared with `tigr-win32` are imported, not redeclared, so a program can use both.
+Built on `tigr_win32` (installed, not copied) for file I/O, `FindFirstFileW` listing, text conversion and error messages. The adapter adds what the thin binding lacks: stat by handle (size, mtime, link count, file id, reparse tag), exclusive create, junctions and symlinks, `readlink` through `FSCTL_GET_REPARSE_POINT`, `realpath`, `set_modified`, the long path prefix, and read-only handling in delete and chmod. Extern declarations shared with `tigr_win32` are imported, not redeclared, so a program can use both.
 
 ## Linux adapter
 

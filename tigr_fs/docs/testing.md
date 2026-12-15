@@ -6,7 +6,7 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-NoLinux]
 ```
 
-It runs on Windows (`daomai run` for the pure tests, a native build of the adapter suite) and, unless `-NoLinux`, cross-builds with `--target linux-x64` and runs in WSL Debian, with the fixture on the Windows drive and again on ext4 in `/tmp`. The script installs `tigr-win32` into `modules/` if it is missing.
+It runs on Windows (`daomai run` for the pure tests, a native build of the adapter suite) and, unless `-NoLinux`, cross-builds with `--target linux-x64` and runs in WSL Debian, with the fixture on the Windows drive and again on ext4 in `/tmp`. The script needs `tigr_win32` checked out next to the repository.
 
 | Test | Checks | What |
 |---|---|---|

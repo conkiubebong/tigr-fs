@@ -1,5 +1,5 @@
 {
-  "name": "tigr-fs",
+  "name": "tigr_fs",
   "description": "Portable file system for Tigr on Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temp files, symlinks, paths.",
   "latest": "v0.1.1",
   "versions": {
@@ -21,6 +21,7 @@
     }
   },
   "imports": [
+    "tigr_fs",
     "tigrfs",
     "tigrfs_windows",
     "tigrfs_linux"

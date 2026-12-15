@@ -1,10 +1,10 @@
 # Runs the tigrfs tests. From a clean checkout:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-NoLinux]
-# Needs `daomai install tigr-win32-0.1.0` in the repository root (done here when modules\ is missing).
+# Needs tigr_win32 checked out next to this repository.
 # Windows: pure path and package tests (`daomai run`) and the adapter tests as a native build.
 # Linux:   the same cross-built with --target linux-x64 and run in WSL (distribution Debian).
 param(
-    [string]$Daomai = 'e:\github\Tigr\work\release\v0.2.4\payload\daomai.exe',
+    [string]$Daomai = 'daomai',
     [switch]$NoLinux,
     [string]$Distro = 'Debian'
 )
@@ -17,7 +17,8 @@ function Step([string]$name, [scriptblock]$body) {
     & $body
     if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: $name (exit $LASTEXITCODE)"; $script:fail++ }
 }
-if (-not (Test-Path modules\tigr-win32)) { & $Daomai install tigr-win32-0.1.0; if ($LASTEXITCODE -ne 0) { throw 'install tigr-win32 failed' } }
+$win32 = Join-Path (Split-Path -Parent $root) 'tigr_win32'
+if (-not (Test-Path $win32)) { throw "dependency not found: $win32" }
 New-Item -ItemType Directory -Force out | Out-Null
 
 # Fixture made by PowerShell, not by Tigr: bytes, a Unicode name, a sub folder, an empty file.
@@ -52,7 +53,7 @@ foreach ($n in 'test_path_go', 'test_path_rust', 'test_package') {
 }
 $gen = (Get-Content tests\test_fs.tg -Raw -Encoding utf8)
 [IO.File]::WriteAllText("$root\out\gen_windows.tg", $gen.Replace('tigrfs_ADAPTER', 'tigrfs_windows'), (New-Object Text.UTF8Encoding $false))
-Step 'windows adapter build' { & $Daomai build --path . --path tests --path modules\tigr-win32 out\gen_windows.tg -o out\gen_windows.exe }
+Step 'windows adapter build' { & $Daomai build --path . --path tests --path $win32 out\gen_windows.tg -o out\gen_windows.exe }
 Step 'windows adapter run' { & .\out\gen_windows.exe $fx }
 Check-Fixture $fx
 

@@ -1,4 +1,4 @@
-# tigr-fs
+# tigr_fs
 
 Portable file system for Tigr programs on Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temporary files and directories, permissions, symlinks, copy and move, plus the path rules of Go `path/filepath` and Rust `std::path`. Verified targets: Windows x64 and Linux x64.
 
@@ -34,7 +34,7 @@ Data is a `list[int]` of byte values (0 to 255). Failing calls raise `FsError`.
 
 | Import | Gives | Page |
 |---|---|---|
-| `tigrfs_windows` | the file system on Windows (needs `tigr-win32`) | [Files](tigr_fs/docs/files.md), [Directories](tigr_fs/docs/directories.md), [Metadata and links](tigr_fs/docs/metadata-and-links.md) |
+| `tigrfs_windows` | the file system on Windows (needs `tigr_win32`) | [Files](tigr_fs/docs/files.md), [Directories](tigr_fs/docs/directories.md), [Metadata and links](tigr_fs/docs/metadata-and-links.md) |
 | `tigrfs_linux` | the same functions on Linux (no other module) | [Platforms](tigr_fs/docs/platforms.md) |
 | `tigrfs.path` | Go `filepath` rules for Windows or Unix paths | [Paths](tigr_fs/docs/paths.md) |
 | `tigrfs.rustpath` | Rust `std::path` rules for Windows or Unix paths | [Paths](tigr_fs/docs/paths.md) |

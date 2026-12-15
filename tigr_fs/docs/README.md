@@ -1,4 +1,4 @@
-# tigr-fs documentation
+# tigr_fs documentation
 
 | Page | Read it to |
 |---|---|

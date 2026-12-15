@@ -1,10 +1,10 @@
 # Module map
 
-Public API and dependency map for **tigr-fs**.
+Public API and dependency map for **tigr_fs**.
 
 ## Capabilities
 
-Install with `daomai install tigr-fs`. Imports: `tigrfs` (shared pure code), `tigr_fs` (the same code in one import, from the next release), `tigrfs_windows`, `tigrfs_linux` (pick one per build target). Windows x64 and Linux x64 verified. See [docs/](docs/README.md) for user documentation and [the root README](../README.md) for the import table. Tests are in `tests/` (`tests/run_tests.ps1`).
+Install with `daomai install tigr_fs`. Imports: `tigrfs` (shared pure code), `tigr_fs` (the same code in one import, from the next release), `tigrfs_windows`, `tigrfs_linux` (pick one per build target). Windows x64 and Linux x64 verified. See [docs/](docs/README.md) for user documentation and [the root README](../README.md) for the import table. Tests are in `tests/` (`tests/run_tests.ps1`).
 
 ## Source ownership
 
@@ -30,7 +30,7 @@ Install with `daomai install tigr-fs`. Imports: `tigrfs` (shared pure code), `ti
 
 ## Dependencies
 
-- `tigrfs_windows` -> `tigr-win32` v0.1.0 (`win32.file`, `win32.text`, `win32.errors`, `win32.path`, `win32.process`, `win32.clock`). Declared in update.json.
+- `tigrfs_windows` -> `tigr_win32` v0.1.0 (`win32.file`, `win32.text`, `win32.errors`, `win32.path`, `win32.process`, `win32.clock`). Declared in update.json.
 - `tigrfs_linux` -> none.
 - `tigrfs.*` -> none.
 - `tigr_fs` -> `tigrfs.*` only.

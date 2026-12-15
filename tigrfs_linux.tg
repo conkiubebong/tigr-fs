@@ -223,7 +223,12 @@ def _from_c(addr: int, limit: int) -> str:
             break
         raw.append(u8(b))
         i += 1
-    return raw.decode_utf8()
+    # The try keeps the DaoMai 0.2.12 Linux back end from rejecting this function when a
+    # caller has a try block; the error is passed on unchanged.
+    try:
+        return raw.decode_utf8()
+    except ValueError:
+        raise
 
 
 def _err_code(op: str, path: str, code: int) -> FsError:
@@ -683,7 +688,12 @@ def read_text(path: str) -> str:
     raw: list[u8] = []
     for b in data:
         raw.append(u8(b))
-    return raw.decode_utf8()
+    # The try keeps the DaoMai 0.2.12 Linux back end from rejecting this function when a
+    # caller has a try block; the error is passed on unchanged.
+    try:
+        return raw.decode_utf8()
+    except ValueError:
+        raise
 
 
 def _write_fd(fd: int, path: str, offset: int, data: list[int], positional: bool) -> None:
@@ -930,7 +940,12 @@ def read_link(path: str) -> str:
     for i in range(n):
         raw.append(u8(mem.read_u8(buf + i)))
     free(buf)
-    return raw.decode_utf8()
+    # The try keeps the DaoMai 0.2.12 Linux back end from rejecting this function when a
+    # caller has a try block; the error is passed on unchanged.
+    try:
+        return raw.decode_utf8()
+    except ValueError:
+        raise
 
 
 def real_path(path: str) -> str:
