@@ -5,8 +5,8 @@ Portable file system for Tigr programs on Windows and Linux: stat, directories, 
 ## Install
 
 ```
-daomai install tigr-fs-0.1.1
-daomai install tigr-win32-0.1.0     # only for programs built for Windows
+daomai install tigr_fs-0.1.1
+daomai install tigr_win32-0.2.0     # only for programs built for Windows
 ```
 
 DaoMai 0.2.4 does not install dependencies, hence the second line.

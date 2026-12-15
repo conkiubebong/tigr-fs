@@ -1,7 +1,7 @@
-"""tigrfs for Windows: the file system API of this module over tigr-win32 and kernel32.
+"""tigrfs for Windows: the file system API of this module over tigr_win32 and kernel32.
 
 Import this file in a program built for Windows (import `tigrfs_linux` for Linux: the two
-have the same functions). Needs the module `tigr-win32` (`daomai install tigr-win32`).
+have the same functions). Needs the module `tigr_win32` (`daomai install tigr_win32`).
 Native builds only: `daomai build`; `daomai run` cannot call kernel32.
 
 Every failing call raises `FsError` (op, path, code, kind, text); lookups such as `exists`

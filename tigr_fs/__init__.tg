@@ -1,4 +1,4 @@
-"""tigr_fs: the portable part of tigr-fs in one import.
+"""tigr_fs: the portable part of tigr_fs in one import.
 
 Re-exports the pure code of `tigrfs`: errors and file types, the directory walker, the Go
 `path/filepath` rules and the Rust `std::path` rules. It makes no operating system calls and
