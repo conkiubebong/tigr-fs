@@ -581,7 +581,10 @@ def read_text(path: str) -> str:
     raw: list[u8] = []
     for b in data:
         raw.append(u8(b))
-    return raw.decode_utf8()
+    text: str = raw.decode_utf8()
+    del raw
+    del data
+    return text
 
 
 def _apply_mode_new(path: str, mode: int) -> None:

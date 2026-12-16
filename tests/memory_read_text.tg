@@ -1,0 +1,10 @@
+import tigrfs_windows as fs
+
+def main() -> None:
+    i: int = 0
+    while i < 100:
+        text: str = fs.read_text("tests/testkit.tg")
+        del text
+        i += 1
+
+main()
