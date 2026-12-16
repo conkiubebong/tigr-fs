@@ -4,8 +4,17 @@
   "summary": "Portable file system access for Windows and Linux: stat, directories, walk, whole-file and range I/O, atomic write, temp files, symlinks, paths.",
   "domain": "filesystem",
   "use_when": "Read, write, walk or atomically save files and manage paths; to observe changes use tigr_filewatcher.",
-  "keywords": ["filesystem", "file io", "directory", "walk", "atomic write", "temp file", "path", "symlink"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "filesystem",
+    "file io",
+    "directory",
+    "walk",
+    "atomic write",
+    "temp file",
+    "path",
+    "symlink"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-fs/releases/download/v0.1.0/tigr-fs-v0.1.0.zip",
@@ -30,6 +39,12 @@
       "dependencies": {
         "tigr_win32": "v0.2.0"
       }
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_fs/releases/download/v0.2.1/tigr_fs-v0.2.1.zip",
+      "sha256": "94086a4c9a741144a02300f2f1b85c14e145a794c725d552d6e88b264548b8f5",
+      "date": "2026-12-17",
+      "dependencies": {}
     }
   },
   "imports": [
