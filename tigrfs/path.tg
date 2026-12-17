@@ -192,7 +192,9 @@ class _Lazy:
     def text(self) -> str:
         if not self.made:
             return self.vol_and_path[0:self.vol_len + self.w]
-        return self.vol_and_path[0:self.vol_len] + "".join(self.buf[0:self.w])
+        part: list[str] = self.buf[0:self.w]
+        suffix: str = "".join(part)
+        return self.vol_and_path[0:self.vol_len] + suffix
 
 
 def _post_clean(out: _Lazy, w: bool) -> None:
@@ -323,7 +325,9 @@ def join_list(elems: list[str], w: bool) -> str:
         i: int = 0
         while i < len(elems):
             if elems[i] != "":
-                return clean("/".join(elems[i:]), False)
+                tail: list[str] = elems[i:]
+                joined: str = "/".join(tail)
+                return clean(joined, False)
             i += 1
         return ""
     b: str = ""
